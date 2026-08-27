@@ -73,7 +73,8 @@ the same traces from the same configurable front end, the two can be separated.
 This is the substance of the project, and is where the majority of the
 implementation effort goes:
 
-- **Face detection and landmark tracking** — MediaPipe FaceMesh, 468 points,
+- **Face detection and landmark tracking** — MediaPipe FaceMesh, 468 points
+  (478 with iris refinement),
   with temporal smoothing of the region. Detector jitter of a few pixels moves
   the sampled region onto different skin each frame, which appears in the trace
   as broadband noise inside the heart-rate band.

@@ -4,7 +4,8 @@ The choice of ROI is one of the two variables the original-research component
 studies (the other is preprocessing), so several definitions are provided behind
 a common interface and selected by name from the config.
 
-Landmark indices are MediaPipe FaceMesh's 468-point topology. Regions were
+Landmark indices are MediaPipe FaceMesh's 468-point topology (the iris
+refinement adds ten further points that these regions do not use). Regions were
 chosen for perfusion and stability: the forehead and the malar (upper cheek)
 areas are the standard choices in the literature because they are well
 vascularized, comparatively flat, and free of the deformation that talking

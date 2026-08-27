@@ -16,7 +16,7 @@ image domain, before a single temporal sample exists:
 
 | Stage | Module | What it does |
 |---|---|---|
-| Face detection & landmarks | `rppg/face.py` | MediaPipe FaceMesh (468 points), Haar fallback |
+| Face detection & landmarks | `rppg/face.py` | MediaPipe landmarks (468/478), Haar fallback |
 | ROI definition | `rppg/roi.py` | Landmark polygons vs. rectangles; grid subdivision |
 | Skin segmentation | `rppg/skin.py` | YCrCb / HSV thresholding, morphological cleanup |
 | Pixel quality masking | `rppg/skin.py` | Rejects clipped and under-exposed pixels |

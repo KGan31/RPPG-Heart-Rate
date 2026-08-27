@@ -27,3 +27,6 @@ venv/
 .DS_Store
 .vscode/
 .idea/
+
+# MediaPipe Tasks model (3.7MB, fetched by scripts/fetch_models.sh)
+models/*.task
