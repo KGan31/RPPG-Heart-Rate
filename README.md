@@ -31,15 +31,26 @@ plausible heart-rate band, the chrominance projections, and spectral peak-pickin
 
 ```bash
 pip install -r requirements.txt
+bash scripts/fetch_models.sh      # MediaPipe face-landmarker weights (3.7MB)
 ```
 
-MediaPipe is strongly recommended — it provides the 468-point landmarks that
-polygonal ROIs need. Without it the pipeline falls back to a Haar cascade and
-rectangular ROIs, and reports which backend produced each result.
+MediaPipe provides the face landmarks that polygonal ROIs need. Without it the
+pipeline falls back to a Haar cascade with rectangular ROIs, and records which
+backend produced each result.
 
-> **OpenCV note.** `opencv-python-headless` 5.x ships without `CascadeClassifier`
+Two MediaPipe generations are supported, because they are incompatible and both
+are in use:
+
+- **MediaPipe < 1.0** — the legacy `mp.solutions.face_mesh` API used by nearly
+  every rPPG tutorial. Needs no model download.
+- **MediaPipe >= 1.0** — the Tasks API. `mp.solutions` was **removed**, so
+  tutorial code raises `AttributeError`. Weights are not bundled with the wheel;
+  run `scripts/fetch_models.sh`.
+
+> **OpenCV note.** `opencv-python-headless` ships without `CascadeClassifier`
 > and without GUI functions, so the Haar fallback and the live demo are both
-> unavailable on that build. Install MediaPipe, or use `opencv-python`.
+> unavailable on it. Install `opencv-python` (or `opencv-contrib-python`, which
+> MediaPipe pulls in anyway).
 
 ## Use
 
