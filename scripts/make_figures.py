@@ -104,10 +104,20 @@ def write_summary_table(df: pd.DataFrame, out_dir: Path) -> None:
     if not columns:
         return
 
-    summary = df.groupby("method")[columns].mean().sort_values(columns[0])
-    (out_dir / "summary_table.md").write_text(summary.round(3).to_markdown())
-    (out_dir / "summary_table.tex").write_text(summary.round(3).to_latex())
-    print(summary.round(3).to_string())
+    summary = df.groupby("method")[columns].mean().sort_values(columns[0]).round(3)
+
+    # Markdown is written directly rather than via DataFrame.to_markdown(),
+    # which needs the optional `tabulate` package; one table is not worth an
+    # extra dependency in requirements.txt.
+    header = "| method | " + " | ".join(summary.columns) + " |"
+    divider = "|---" * (len(summary.columns) + 1) + "|"
+    lines = [header, divider]
+    for method, row in summary.iterrows():
+        lines.append(f"| {method} | " + " | ".join(f"{v:g}" for v in row) + " |")
+    (out_dir / "summary_table.md").write_text("\n".join(lines) + "\n")
+
+    (out_dir / "summary_table.tex").write_text(summary.to_latex())
+    print(summary.to_string())
 
 
 def main() -> int:
