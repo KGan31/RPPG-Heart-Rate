@@ -1,0 +1,14 @@
+# ROI study: which facial region carries the strongest pulse?
+#
+# Feeds the per-region SNR comparison. Regions requiring landmarks are only
+# available with the MediaPipe backend; the benchmark records which backend ran.
+methods: [CHROM, POS]
+
+defaults:
+  skin_method: ycrcb
+  morphology: true
+  quality_mask: true
+  backend: mediapipe
+
+grid:
+  roi: [forehead, left_cheek, right_cheek, cheeks, nose]

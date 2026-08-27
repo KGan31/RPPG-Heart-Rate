@@ -1,0 +1,16 @@
+# Preprocessing ablation: how much does each image-processing stage actually buy?
+#
+# Every combination below is run against every method, so the report can
+# separate "this algorithm is better" from "this preprocessing is better" --
+# they are routinely confounded in published rPPG comparisons.
+methods: [GREEN, CHROM, POS]
+
+defaults:
+  pooling: mean
+  backend: auto
+
+grid:
+  roi: [forehead, cheeks]
+  skin_method: [ycrcb, hsv, none]
+  morphology: [true, false]
+  quality_mask: [true, false]

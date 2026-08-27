@@ -1,0 +1,10 @@
+# Baseline configuration: the settings used for the headline comparison table.
+methods: [GREEN, ICA, CHROM, POS, LGI, PBV]
+
+defaults:
+  roi: forehead
+  skin_method: ycrcb
+  morphology: true
+  quality_mask: true
+  pooling: mean
+  backend: auto
