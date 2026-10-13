@@ -16,6 +16,7 @@ from .chrom import chrom
 from .pos import pos
 from .lgi import lgi
 from .pbv import pbv
+from .evm import evm
 
 METHODS = {
     "GREEN": green,
@@ -24,6 +25,8 @@ METHODS = {
     "POS": pos,
     "LGI": lgi,
     "PBV": pbv,
+    "EVM": evm,
 }
 
-__all__ = ["green", "ica_poh", "chrom", "pos", "lgi", "pbv", "METHODS"]
+__all__ = ["green", "ica_poh", "chrom", "pos", "lgi", "pbv", "evm", "METHODS"]
+
