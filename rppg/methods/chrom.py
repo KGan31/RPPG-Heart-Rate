@@ -16,6 +16,8 @@ Processing is windowed with overlap-add because alpha is only stationary over a
 short interval — lighting and pose change over a minute-long recording, so a
 single global alpha would be wrong nearly everywhere.
 """
+# Verified this file implementation
+
 
 from __future__ import annotations
 
