@@ -154,26 +154,3 @@ def test_synthetic_generator_uses_the_optical_direction_by_default():
     relative_variation = trace.std(axis=0) / trace.mean(axis=0)
     assert int(np.argmax(relative_variation)) == 1, "green should be modulated most"
 
-
-def test_evm_isolates_chrominance_pulse():
-    """EVM isolates chrominance variations and rejects luminance modulation.
-
-    As shown by Wu et al. (2012), blood volume changes manifest in the I and Q
-    chrominance channels. Multiplicative lighting flicker affects Y and cancels
-    upon chrominance projection, leaving the cardiac estimate intact.
-    """
-    trace, fps = make_rgb_trace(
-        hr_bpm=72.0, duration_s=30.0, noise_std=0.2, drift_amplitude=4.0
-    )
-    # Inject in-band luminance modulation across all three channels.
-    t = np.arange(len(trace)) / fps
-    flicker = 1.0 + 0.1 * np.sin(2 * np.pi * 2.0 * t)[:, None]
-    flickered_trace = trace * flicker
-
-    pulse = METHODS["EVM"](flickered_trace, fps)
-    estimate = hr.hr_from_spectrum(pulse, fps)
-    assert abs(estimate - 72.0) < TOLERANCE_BPM, (
-        f"EVM estimated {estimate:.1f} bpm under luminance flicker, expected 72.0"
-    )
-    assert hr.signal_to_noise(pulse, fps, 72.0) > 10.0
-

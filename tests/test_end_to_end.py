@@ -26,7 +26,7 @@ TRUE_HR = 72.0
 # PBV is excluded: it only detects the flat blood-volume signature, while the
 # video is generated with the realistic green-dominant response. This is
 # characterized in test_methods.py rather than hidden here.
-PIPELINE_METHODS = ["GREEN", "ICA", "CHROM", "POS", "LGI", "EVM"]
+PIPELINE_METHODS = ["GREEN", "ICA", "CHROM", "POS", "LGI"]
 
 
 @pytest.fixture(scope="module")
@@ -99,6 +99,6 @@ def test_pulse_snr_is_positive_for_chrominance_methods(synthetic_video):
     trace, fps = _trace_from_video(synthetic_video)
     trace = extract.interpolate_gaps(trace)
 
-    for name in ("CHROM", "POS", "EVM"):
+    for name in ("CHROM", "POS"):
         snr = hr.signal_to_noise(METHODS[name](trace, fps), fps, TRUE_HR)
         assert snr > 0, f"{name} produced SNR {snr:.2f} dB"

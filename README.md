@@ -71,10 +71,7 @@ No video? Generate one with a known heart rate:
 
 ```bash
 python scripts/make_synthetic_video.py /tmp/synthetic.mp4 --hr 72 --duration 30
-python scripts/run_pipeline.py /tmp/synthetic.mp4 --methods CHROM POS EVM
-
-# Eulerian Video Magnification (Wu et al. 2012) — magnify video & plot pulse
-python scripts/magnify_video.py /tmp/synthetic.mp4 --out /tmp/amplified.mp4 --alpha 50 --plot figures/evm.png
+python scripts/run_pipeline.py /tmp/synthetic.mp4 --methods CHROM POS
 ```
 
 ## Methods
@@ -88,7 +85,6 @@ python scripts/magnify_video.py /tmp/synthetic.mp4 --out /tmp/amplified.mp4 --al
 | `POS` | Wang et al. 2017 | Projection onto the plane orthogonal to skin tone |
 | `LGI` | Pilz et al. 2018 | Removes the dominant (motion/illumination) direction |
 | `PBV` | de Haan & van Leest 2014 | Constrains the solution to the blood-volume signature |
-| `EVM` | Wu et al. 2012 | Eulerian YIQ chrominance temporal bandpass & magnification |
 
 ## Testing
 
