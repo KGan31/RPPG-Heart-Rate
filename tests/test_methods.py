@@ -11,7 +11,10 @@ import pytest
 from rppg import hr
 from rppg.methods import METHODS
 
-from .synthetic import OPTICAL_DIRECTION, PBV_SIGNATURE, make_rgb_trace
+from rppg.methods.lgi import lgi_projection
+from rppg.methods.pbv import estimate_signature
+
+from .synthetic import FLAT_DIRECTION, OPTICAL_DIRECTION, PBV_SIGNATURE, make_rgb_trace
 
 TOLERANCE_BPM = 3.0
 
@@ -21,21 +24,11 @@ TOLERANCE_BPM = 3.0
 def test_method_recovers_known_hr(name, true_hr):
     """Each algorithm finds the injected rate under realistic conditions.
 
-    The pulse is injected along the blood-volume signature -- the physically
-    correct direction, and the only one PBV can detect by construction.
-
-    A slow illumination drift is always present, because a trace whose *only*
-    varying component is the pulse is not physically realistic and breaks the
-    assumption LGI is built on (see `test_lgi_requires_nuisance_variance`).
-    Every real recording contains such drift.
+    The pulse is injected along the green-dominant optical direction, and a
+    slow illumination drift is present, as in every real recording.
     """
-    # PBV is defined by the blood-volume signature and can only see pulses
-    # aligned with it; every other method is tested on the realistic
-    # green-dominant optical direction. See tests/synthetic.py.
-    direction = PBV_SIGNATURE if name == "PBV" else None
     trace, fps = make_rgb_trace(
         hr_bpm=true_hr, duration_s=30.0, noise_std=0.2, drift_amplitude=4.0,
-        pulse_direction=direction,
     )
     pulse = METHODS[name](trace, fps)
 
@@ -52,10 +45,8 @@ def test_method_survives_illumination_drift(name):
     Drift is the single most common real-world nuisance, and the reason
     detrending and the chrominance projections exist at all.
     """
-    direction = PBV_SIGNATURE if name == "PBV" else None
     trace, fps = make_rgb_trace(
         hr_bpm=72.0, duration_s=30.0, noise_std=0.2, drift_amplitude=4.0,
-        pulse_direction=direction,
     )
     estimate = hr.hr_from_spectrum(METHODS[name](trace, fps), fps)
     assert abs(estimate - 72.0) < TOLERANCE_BPM
@@ -77,42 +68,59 @@ def test_method_rejects_malformed_input(name):
         METHODS[name](np.random.randn(300), 30.0)      # 1-D, not (T, 3)
 
 
-def test_pbv_needs_the_signature_direction():
-    """PBV detects the signature-aligned pulse and misses the green-dominant one.
+def test_pbv_signature_is_the_papers_measured_vector():
+    """Default signature: de Haan & van Leest's measurement, unit length, green-dominant.
 
-    This is the algorithm working as designed, not a defect: PBV's whole premise
-    is constraining the solution to the known blood-volume direction, which is
-    what buys its motion robustness on real video.
+    The paper (p.1918) says the pulse is strongest in green, with red and blue
+    "smaller than the green channel". Wang et al. 2017 (footnote 3) quote the
+    measured vector as [0.33, 0.77, 0.53].
     """
-    aligned, fps = make_rgb_trace(
-        hr_bpm=72.0, duration_s=30.0, noise_std=0.2, drift_amplitude=4.0,
-        pulse_direction=PBV_SIGNATURE,
-    )
-    off_direction, _ = make_rgb_trace(
-        hr_bpm=72.0, duration_s=30.0, noise_std=0.2, drift_amplitude=4.0,
-        pulse_direction=np.array([0.35, 1.0, 0.45]),
-    )
+    expected = np.array([0.33, 0.77, 0.53])
+    np.testing.assert_allclose(PBV_SIGNATURE, expected / np.linalg.norm(expected))
+    assert int(np.argmax(PBV_SIGNATURE)) == 1
 
-    assert abs(hr.hr_from_spectrum(METHODS["PBV"](aligned, fps), fps) - 72.0) < TOLERANCE_BPM
-    assert abs(hr.hr_from_spectrum(METHODS["PBV"](off_direction, fps), fps) - 72.0) > TOLERANCE_BPM
+
+def test_pbv_estimate_signature_follows_eq7():
+    """Eq. 7 on a clean, still trace recovers the direction the pulse was injected along."""
+    trace, fps = make_rgb_trace(
+        hr_bpm=72.0, duration_s=30.0, noise_std=0.01, pulse_direction=PBV_SIGNATURE,
+    )
+    measured = estimate_signature(trace, fps)
+    angle = np.degrees(np.arccos(np.clip(measured @ PBV_SIGNATURE, -1.0, 1.0)))
+    assert angle < 2.0, f"estimated signature is {angle:.1f} deg off"
+
+
+def test_pbv_suppresses_in_band_distortion():
+    """PBV's premise: a distortion with a different colour signature is rejected.
+
+    A periodic intensity change (all channels scaled together, as motion under
+    a point light does) at 100 bpm is stronger than the 72 bpm pulse. GREEN,
+    which has no colour model, locks to the distortion. PBV must not, because
+    Q⁻¹ weights against any in-band variation that does not follow Pbv. This
+    only holds if Q is computed from the band-passed channels (p.1916).
+    """
+    trace, fps = make_rgb_trace(hr_bpm=72.0, duration_s=30.0, noise_std=0.2)
+    t = np.arange(len(trace)) / fps
+    trace = trace * (1.0 + 0.02 * np.sin(2 * np.pi * (100.0 / 60.0) * t))[:, None]
+
+    assert abs(hr.hr_from_spectrum(METHODS["GREEN"](trace, fps), fps) - 100.0) < TOLERANCE_BPM
+    assert abs(hr.hr_from_spectrum(METHODS["PBV"](trace, fps), fps) - 72.0) < TOLERANCE_BPM
 
 
 def test_chrom_needs_channels_to_differ():
     """CHROM subtracts two chrominance projections, so it needs them to differ.
 
-    Under a pulse that moves all three channels near-equally (the blood-volume
-    signature is close to flat), both projections carry the same signal and the
-    alpha-tuned subtraction cancels the pulse along with the noise. With the
-    realistic green-dominant response, CHROM recovers the rate correctly.
+    Under a pulse that moves all three normalised channels equally, both
+    projections carry the same signal and the alpha-tuned subtraction cancels
+    the pulse along with the noise. With the realistic green-dominant response,
+    CHROM recovers the rate correctly.
 
     Recorded as a test because it is the failure mode most likely to be
-    misdiagnosed as a coding error in the projection matrix, and because it is
-    the reason the report cannot rank methods on synthetic data: the ranking
-    would be decided by the generator's colour direction, not by the algorithms.
+    misdiagnosed as a coding error in the projection matrix.
     """
     flat, fps = make_rgb_trace(
         hr_bpm=72.0, duration_s=30.0, noise_std=0.2, drift_amplitude=4.0,
-        pulse_direction=PBV_SIGNATURE,
+        pulse_direction=FLAT_DIRECTION,
     )
     differentiated, _ = make_rgb_trace(
         hr_bpm=72.0, duration_s=30.0, noise_std=0.2, drift_amplitude=4.0,
@@ -123,24 +131,33 @@ def test_chrom_needs_channels_to_differ():
     assert abs(hr.hr_from_spectrum(METHODS["CHROM"](flat, fps), fps) - 72.0) > TOLERANCE_BPM
 
 
-def test_lgi_requires_nuisance_variance():
-    """LGI removes the dominant colour direction, so it needs one to remove.
+def test_lgi_works_on_a_still_clean_trace():
+    """With no nuisance at all, LGI must still find the pulse.
 
-    Documented as a test because it looks like a bug and is not: with no drift
-    or motion, the pulse itself is the dominant direction, and projecting it out
-    destroys the signal. With realistic drift present, LGI recovers the rate
-    correctly. The report states the methodological consequence -- synthetic
-    traces must include nuisance variance or they will mis-rank the methods.
+    The projector is built from the *uncentred* second-moment matrix (eq. 7),
+    whose leading eigenvector is the mean skin colour, not the pulse. A
+    mean-centred implementation would project the pulse out here.
     """
-    without_drift, fps = make_rgb_trace(
-        hr_bpm=72.0, duration_s=30.0, noise_std=0.2, drift_amplitude=0.0
-    )
-    with_drift, _ = make_rgb_trace(
-        hr_bpm=72.0, duration_s=30.0, noise_std=0.2, drift_amplitude=4.0
-    )
+    trace, fps = make_rgb_trace(hr_bpm=72.0, duration_s=30.0, noise_std=0.2)
+    assert abs(hr.hr_from_spectrum(METHODS["LGI"](trace, fps), fps) - 72.0) < TOLERANCE_BPM
 
-    assert abs(hr.hr_from_spectrum(METHODS["LGI"](with_drift, fps), fps) - 72.0) < TOLERANCE_BPM
-    assert abs(hr.hr_from_spectrum(METHODS["LGI"](without_drift, fps), fps) - 72.0) > TOLERANCE_BPM
+
+def test_lgi_projection_removes_brightness_changes():
+    """P = I − VVᵀ annihilates changes that scale the whole colour vector (eq. 9–10).
+
+    A multiplicative brightness change moves x along the mean skin-colour
+    direction, which is V for raw RGB, so the projected trace must not contain it.
+    """
+    trace, fps = make_rgb_trace(hr_bpm=72.0, duration_s=30.0, noise_std=0.0,
+                                pulse_amplitude=0.0)
+    t = np.arange(len(trace)) / fps
+    flicker = trace * (1.0 + 0.1 * np.sin(2 * np.pi * 1.7 * t))[:, None]
+
+    assert np.max(np.abs(lgi_projection(flicker))) < 1e-6 * np.max(flicker)
+
+    pulsed, _ = make_rgb_trace(hr_bpm=72.0, duration_s=30.0, noise_std=0.2)
+    pulsed = pulsed * (1.0 + 0.1 * np.sin(2 * np.pi * 1.7 * t))[:, None]
+    assert abs(hr.hr_from_spectrum(METHODS["LGI"](pulsed, fps), fps) - 72.0) < TOLERANCE_BPM
 
 
 def test_synthetic_generator_uses_the_optical_direction_by_default():

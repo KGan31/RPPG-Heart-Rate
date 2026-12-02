@@ -69,10 +69,13 @@ def read_frames(path: str | Path, max_frames: int | None = None):
         while True:
             if max_frames is not None and index >= max_frames:
                 break
-            timestamp_ms = cap.get(cv2.CAP_PROP_POS_MSEC)
             ok, frame = cap.read()
             if not ok:
                 break
+            # Must be queried after read(): before it, POS_MSEC still holds the
+            # previous frame's time, which shifts every timestamp by one frame
+            # and gives frames 0 and 1 the same time.
+            timestamp_ms = cap.get(cv2.CAP_PROP_POS_MSEC)
             yield index, timestamp_ms / 1000.0, frame
             index += 1
     finally:
@@ -80,25 +83,24 @@ def read_frames(path: str | Path, max_frames: int | None = None):
 
 
 def effective_fps(timestamps: np.ndarray, nominal_fps: float) -> float:
-    """Best estimate of the true sampling rate.
+    """Best estimate of the true average sampling rate: frames over elapsed time.
 
-    Uses the median inter-frame interval, which resists the occasional dropped
-    or duplicated frame that would skew a mean. Falls back to the nominal rate
-    when timestamps are unusable (some codecs report all zeros).
+    Deliberately not the median interval. Phone cameras often capture at a
+    slightly higher internal rate and drop frames to hit the nominal one (e.g.
+    mostly 32 ms gaps with occasional 48 ms ones). The median then reports the
+    internal rate -- 31.2 fps for a 30 fps file -- and every heart rate comes
+    out ~4% high. The span-based rate is what a uniform resampling grid needs.
+    Falls back to the nominal rate when timestamps are unusable (some codecs
+    report all zeros).
     """
     timestamps = np.asarray(timestamps, dtype=float)
-    if timestamps.size < 2:
+    if timestamps.size < 2 or not np.all(np.isfinite(timestamps)):
         return float(nominal_fps)
 
-    intervals = np.diff(timestamps)
-    intervals = intervals[intervals > 0]
-    if intervals.size < 2:
+    span = float(timestamps[-1] - timestamps[0])
+    if span <= 0:
         return float(nominal_fps)
-
-    median_interval = float(np.median(intervals))
-    if median_interval <= 0:
-        return float(nominal_fps)
-    return 1.0 / median_interval
+    return (timestamps.size - 1) / span
 
 
 def resample_uniform(
@@ -120,7 +122,8 @@ def resample_uniform(
     if duration <= 0:
         return trace, target_fps
 
-    n_out = int(round(duration * target_fps))
+    # +1 so the grid includes both endpoints: N frames span N-1 intervals.
+    n_out = int(np.floor(duration * target_fps + 1e-6)) + 1
     grid = timestamps[0] + np.arange(n_out) / target_fps
 
     if trace.ndim == 1:

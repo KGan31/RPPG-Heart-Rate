@@ -10,10 +10,9 @@ from __future__ import annotations
 
 import numpy as np
 
-# Empirically measured blood-volume pulse signature (de Haan & van Leest 2014).
-# Using the physically correct direction matters: PBV is *defined* by it, and a
-# pulse injected along an arbitrary direction is invisible to that method.
-PBV_SIGNATURE = np.array([0.5123, 0.6017, 0.6120])
+# de Haan & van Leest's measured blood-volume pulse signature, re-exported so
+# that tests and scripts share the single definition in the method module.
+from rppg.methods.pbv import PBV_SIGNATURE  # noqa: F401
 
 # Mean skin colour in **RGB** order: R > G > B, which is what makes it skin.
 # Stored as RGB (not BGR) because every trace in this project is RGB; convert
@@ -24,10 +23,13 @@ SKIN_BASE_RGB = np.array([190.0, 140.0, 110.0])
 
 # Relative pulse strength per RGB channel under real skin optics: haemoglobin
 # absorbs green far more strongly than red or blue (Verkruysse et al. 2008).
-# This is the direction a real camera sees, and the default for tests of the
-# chrominance methods, which *depend* on the channels responding differently --
-# their projections cancel if every channel carries the same pulse.
+# This is the direction a real camera sees and the default for every test.
 OPTICAL_DIRECTION = np.array([0.35, 1.0, 0.45])
+
+# A pulse that changes every normalised channel by the same fraction. Not
+# physical; used only to show that CHROM's chrominance subtraction cancels a
+# signal its two projections see identically.
+FLAT_DIRECTION = np.ones(3) / np.sqrt(3.0)
 
 
 def make_rgb_trace(
@@ -44,18 +46,9 @@ def make_rgb_trace(
 ) -> tuple[np.ndarray, float]:
     """Build a synthetic (T, 3) RGB trace containing a known heart rate.
 
-    The pulse is injected along `pulse_direction` in RGB space, defaulting to
-    `OPTICAL_DIRECTION` -- the green-dominant response a real camera sees.
-
-    No single direction suits every method, which is a real and reportable
-    property of this family of algorithms rather than a limitation of the
-    generator. CHROM and POS build two chrominance projections and subtract
-    them, so they need the channels to respond *differently*; a pulse that moves
-    all three channels together cancels in the subtraction. PBV, conversely, is
-    defined by the blood-volume signature and only detects pulses aligned with
-    it -- and that signature is nearly flat across channels, exactly the case
-    CHROM cannot see. Tests therefore pass `PBV_SIGNATURE` explicitly when
-    exercising PBV.
+    The pulse is injected along `pulse_direction` in normalised RGB space,
+    defaulting to `OPTICAL_DIRECTION`, the green-dominant response a real camera
+    sees. Every method is tested on that same direction.
 
     A second harmonic is included because a real pulse waveform is not
     sinusoidal, and the SNR metric explicitly scores the first harmonic.

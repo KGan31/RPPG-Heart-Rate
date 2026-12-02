@@ -135,7 +135,7 @@ def extract_traces(
 
             if config.grid is not None:
                 for cell_id, cell_mask in roi_mod.grid_subrois(mask, *config.grid):
-                    grid_rows.setdefault(cell_id, []).append((index, pool(frame, cell_mask)))
+                    grid_rows.setdefault(cell_id, []).append((timestamp, pool(frame, cell_mask)))
 
             if verbose and index % 100 == 0:
                 print(f"  frame {index}", flush=True)
@@ -153,12 +153,34 @@ def extract_traces(
     if not np.isfinite(fps) or fps <= 0:
         fps = meta.fps
 
+    # Every method and the FFT assume evenly spaced samples. Phone video is
+    # often variable-frame-rate, so put all traces on one uniform grid at the
+    # measured average rate. Skipped when the decoder gave no usable timing.
+    motion = np.asarray(motions) if motions else None
+    timing_ok = times.size >= 2 and np.all(np.diff(times) > 0)
+    if timing_ok:
+        grid_times = times[0] + np.arange(
+            int(np.floor((times[-1] - times[0]) * fps + 1e-6)) + 1
+        ) / fps
+        trace, _ = vio.resample_uniform(trace, times, fps)
+        if motion is not None:
+            motion, _ = vio.resample_uniform(motion, times, fps)
+        times = grid_times
+
     grid_traces = None
     if config.grid is not None and grid_rows:
-        grid_traces = {
-            cell_id: np.vstack([value for _, value in entries])
-            for cell_id, entries in grid_rows.items()
-        }
+        grid_traces = {}
+        for cell_id, entries in grid_rows.items():
+            cell_times = np.array([t for t, _ in entries], dtype=float)
+            cell_trace = np.vstack([value for _, value in entries])
+            if timing_ok and cell_times.size >= 2:
+                # Onto the same grid as the main trace, which also fills the
+                # frames where the face was lost.
+                cell_trace = np.stack(
+                    [np.interp(times, cell_times, cell_trace[:, c]) for c in range(3)],
+                    axis=1,
+                )
+            grid_traces[cell_id] = cell_trace
 
     return TraceResult(
         rgb=trace,
@@ -169,6 +191,6 @@ def extract_traces(
         frames_processed=len(rows),
         detection_rate=detections / len(rows),
         backend=resolved_backend,
-        motion=np.asarray(motions) if motions else None,
+        motion=motion,
         grid_traces=grid_traces,
     )

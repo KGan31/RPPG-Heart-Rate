@@ -41,8 +41,8 @@ def main() -> int:
                         choices=["optical", "pbv"],
                         help="colour direction the pulse is injected along; "
                              "'optical' is the realistic green-dominant response, "
-                             "'pbv' is the flat blood-volume signature that only "
-                             "PBV can detect (see tests/synthetic.py)")
+                             "'pbv' is de Haan & van Leest's measured "
+                             "blood-volume signature [0.33, 0.77, 0.53]")
     args = parser.parse_args()
 
     direction = OPTICAL_DIRECTION if args.pulse_direction == "optical" else PBV_SIGNATURE

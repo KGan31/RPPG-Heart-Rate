@@ -23,10 +23,7 @@ from rppg.methods import METHODS
 REPO_ROOT = Path(__file__).resolve().parents[1]
 TRUE_HR = 72.0
 
-# PBV is excluded: it only detects the flat blood-volume signature, while the
-# video is generated with the realistic green-dominant response. This is
-# characterized in test_methods.py rather than hidden here.
-PIPELINE_METHODS = ["GREEN", "ICA", "CHROM", "POS", "LGI", "EVM"]
+PIPELINE_METHODS = ["GREEN", "ICA", "CHROM", "POS", "LGI", "PBV", "EVM"]
 
 
 @pytest.fixture(scope="module")

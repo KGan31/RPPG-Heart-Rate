@@ -86,8 +86,8 @@ python scripts/magnify_video.py /tmp/synthetic.mp4 --out /tmp/amplified.mp4 --al
 | `ICA` | Poh et al. 2010 | Blind source separation of RGB |
 | `CHROM` | de Haan & Jeanne 2013 | Two chrominance projections, alpha-tuned |
 | `POS` | Wang et al. 2017 | Projection onto the plane orthogonal to skin tone |
-| `LGI` | Pilz et al. 2018 | Removes the dominant (motion/illumination) direction |
-| `PBV` | de Haan & van Leest 2014 | Constrains the solution to the blood-volume signature |
+| `LGI` | Pilz et al. 2018 | Projects out the mean skin-colour direction (brightness, shading, motion); feature transform only |
+| `PBV` | de Haan & van Leest 2014 | Windowed weights `W ∝ Pbv·Q⁻¹` on band-passed channels, signature `[0.33, 0.77, 0.53]` |
 | `EVM` | Wu et al. 2012 | Eulerian YIQ chrominance temporal bandpass & magnification |
 
 ## Testing
@@ -102,22 +102,21 @@ video, decodes it, and checks the recovered rate.
 
 ### One result worth knowing before you read the tests
 
-**No single synthetic pulse direction can validate every method**, and this is a
-property of the algorithms rather than of the generator:
+**The synthetic pulse direction matters.** Every test injects the pulse along
+the realistic green-dominant direction, because haemoglobin absorbs green far
+more strongly than red or blue. CHROM, for example, subtracts two chrominance
+projections, so a pulse that moves R, G and B equally appears in both and
+*cancels* (`test_chrom_needs_channels_to_differ`).
 
-- **CHROM** subtracts two chrominance projections. A pulse that moves R, G and B
-  by similar amounts appears in both projections and *cancels*. It needs the
-  channels to respond differently — as they do in reality, where haemoglobin
-  absorbs green far more strongly than red or blue.
-- **PBV** is defined by the blood-volume signature `[0.51, 0.60, 0.61]` and only
-  detects pulses aligned with it. That signature is close to flat across
-  channels — precisely the case CHROM cannot see.
+An earlier version of PBV used a near-flat signature, `[0.51, 0.60, 0.61]`, that
+is not in the paper. That made it look as if CHROM and PBV needed mutually
+exclusive test directions. With the paper's measured, green-dominant signature
+`[0.33, 0.77, 0.53]`, every method passes on the same direction. See
+[gaps.md](gaps.md) for the paper-by-paper audit.
 
-So the tests inject along the realistic green-dominant direction by default and
-switch to the signature for PBV. The methodological consequence is stated in the
-report: **synthetic data can verify correctness but cannot rank methods**, since
-the ranking would be decided by the generator's colour direction. Ranking
-requires real video.
+Synthetic data still only verifies correctness. It cannot rank methods, because
+the ranking would be decided by the generator's noise and colour model.
+Ranking requires real video.
 
 ## Layout
 

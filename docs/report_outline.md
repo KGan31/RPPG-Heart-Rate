@@ -79,14 +79,23 @@ to the pulse.
 
 ### A methodological note worth including
 
-Synthetic validation cannot rank these methods, and the reason is instructive.
-CHROM subtracts two chrominance projections, so it needs the colour channels to
-respond differently; a pulse injected along the blood-volume signature — which
-is nearly flat across R, G and B — appears in both projections and cancels. PBV
-is *defined* by that signature and only detects pulses aligned with it, which is
-exactly the case CHROM cannot see. The two requirements are mutually exclusive,
-so any ranking on synthetic data is decided by the generator's colour direction
-rather than by the algorithms. Synthetics verify correctness; real video ranks.
+Synthetic validation cannot rank these methods: the ranking would be decided by
+the generator's colour and noise model rather than by the algorithms.
+Synthetics verify correctness; real video ranks.
+
+A cautionary tale worth telling: an early PBV implementation used a near-flat
+signature `[0.51, 0.60, 0.61]` that is not in the paper. With it, CHROM and PBV
+appeared to need mutually exclusive synthetic pulse directions, and that was
+briefly written up as a property of the algorithms. Checking the code against
+the paper (gaps.md) showed it was an implementation error. With the paper's
+green-dominant signature `[0.33, 0.77, 0.53]`, both pass on the same realistic
+direction. The same audit found that LGI's mean-centring projected out the
+pulse on still subjects. Both fixes cut MAE on an MCD-rPPG subject from
+20 → 4 bpm (PBV) and 29 → 3.5 bpm (LGI).
+
+State in the method section that LGI is evaluated as the paper's feature
+transform only (eq. 2–10); its stochastic-oscillator HR model (eq. 23–31) is
+not implemented, so our numbers are not comparable to its Table 1.
 
 ## 8. Limitations
 
