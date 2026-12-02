@@ -1,0 +1,135 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="FedChat Architecture" id="fedchat1">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="FedChat: Federated LoRA Fine-Tuning &amp;amp; Distributed Inference (GPT-2 Small on Kubernetes)" style="text;html=1;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="200" y="5" width="900" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- Training plane -->
+        <mxCell id="trainPlane" value="TRAINING PLANE: Federated LoRA (round-based)" style="swimlane;startSize=30;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="20" y="40" width="1360" height="390" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="coord" value="&lt;b&gt;Coordinator / Aggregator&lt;/b&gt;&lt;br&gt;round manager, deadlines, min participation&lt;br&gt;rejects stale updates (version check)&lt;br&gt;sample-weighted FedAvg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="85" width="280" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="kafka" value="&lt;b&gt;Kafka&lt;/b&gt;&lt;br&gt;round events, global adapter vN, LoRA updates" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="215" width="280" height="75" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="w1" value="&lt;b&gt;Worker pod 1&lt;/b&gt;&lt;br&gt;private data shard&lt;br&gt;local LoRA training (A, B only)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="320" width="260" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="w2" value="&lt;b&gt;Worker pod 2&lt;/b&gt;&lt;br&gt;private data shard&lt;br&gt;local LoRA training (A, B only)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="370" y="320" width="260" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="w3" value="&lt;b&gt;Worker pod 3&lt;/b&gt;&lt;br&gt;private data shard&lt;br&gt;local LoRA training (A, B only)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="740" y="320" width="260" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="w4" value="&lt;b&gt;Worker pod N (4 to 6 total)&lt;/b&gt;&lt;br&gt;private data shard&lt;br&gt;local LoRA training (A, B only)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="320" width="270" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="eCK" value="global adapter vN + round deadline" style="endArrow=classic;startArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="coord" target="kafka">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="eK1" value="ΔLoRA + sample count n_k" style="endArrow=classic;startArrow=classic;html=1;fontSize=11;exitX=0.15;exitY=1;exitDx=0;exitDy=-5;" edge="1" parent="1" source="kafka" target="w1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="eK2" value="" style="endArrow=classic;startArrow=classic;html=1;" edge="1" parent="1" source="kafka" target="w2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="eK3" value="" style="endArrow=classic;startArrow=classic;html=1;" edge="1" parent="1" source="kafka" target="w3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="eK4" value="" style="endArrow=classic;startArrow=classic;html=1;" edge="1" parent="1" source="kafka" target="w4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Inference plane -->
+        <mxCell id="infPlane" value="INFERENCE PLANE: 2-stage pipeline-parallel serving" style="swimlane;startSize=30;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="20" y="460" width="1360" height="360" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="client" value="&lt;b&gt;Client / User&lt;/b&gt;&lt;br&gt;chat request" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="590" width="130" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="gw" value="&lt;b&gt;Inference Gateway&lt;/b&gt;&lt;br&gt;request IDs, per-conversation ordering&lt;br&gt;replay + idempotent retries" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="250" y="580" width="220" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s1" value="&lt;b&gt;Stage 1 pod&lt;/b&gt;&lt;br&gt;embeddings + GPT-2 layers 1 to 6&lt;br&gt;LoRA adapter vN (pinned per request)&lt;br&gt;KV-cache per conversation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="560" y="570" width="250" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s2" value="&lt;b&gt;Stage 2 pod&lt;/b&gt;&lt;br&gt;GPT-2 layers 7 to 12 + LM head&lt;br&gt;LoRA adapter vN (pinned per request)&lt;br&gt;KV-cache per conversation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="880" y="570" width="250" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="reg" value="&lt;b&gt;Adapter Registry&lt;/b&gt;&lt;br&gt;versioned adapters&lt;br&gt;atomic hot-swap between requests" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="570" width="170" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="eC1" value="request" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="client" target="gw">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="eG1" value="gRPC" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="gw" target="s1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="eS12" value="activations (gRPC stream)" style="endArrow=classic;html=1;fontSize=11;fontStyle=1;strokeWidth=2;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="eS2G" value="next token / logits" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;fontSize=11;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="s2" target="gw">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1005" y="740"/>
+              <mxPoint x="360" y="740"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eGC" value="response" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;fontSize=11;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="gw" target="client">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="700"/>
+              <mxPoint x="115" y="700"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="eR2" value="load adapter vN" style="endArrow=classic;html=1;dashed=1;fontSize=11;" edge="1" parent="1" source="reg" target="s2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="eR1" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;dashed=1;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" edge="1" parent="1" source="reg" target="s1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1275" y="530"/>
+              <mxPoint x="685" y="530"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Training -> registry -->
+        <mxCell id="ePub" value="publish aggregated adapter vN+1" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;fontSize=11;fontStyle=1;strokeColor=#b85450;strokeWidth=2;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="coord" target="reg">
+          <mxGeometry x="-0.3" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1275" y="130"/>
+              <mxPoint x="1275" y="500"/>
+              <mxPoint x="1275" y="500"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="legend" value="&lt;b&gt;Key guarantees:&lt;/b&gt; frozen GPT-2 base, only LoRA A/B matrices trained and shared; stale updates rejected by version; rounds proceed with deadline + minimum participation; failed stages recovered by request replay (idempotent); zero mixed-version responses because each request is pinned to one adapter version across both stages." style="rounded=1;whiteSpace=wrap;html=1;align=left;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="20" y="835" width="1360" height="50" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

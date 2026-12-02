@@ -4,8 +4,6 @@ data/**
 !data/README.md
 
 # Outputs
-results/
-figures/
 *.mp4
 *.avi
 *.mov
