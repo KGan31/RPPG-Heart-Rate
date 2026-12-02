@@ -1,0 +1,30 @@
+1 video(s) x 24 config(s) x 3 method(s)
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1796234259.588082   41704 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1796234259.600676   37588 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796234259.616326   35580 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  kavan_S1.mp4                 forehead_skin-ycrcb                GREEN  HR= 62.89  MAE= 12.83
+  kavan_S1.mp4                 forehead_skin-ycrcb                CHROM  HR= 58.70  MAE= 20.26
+  kavan_S1.mp4                 forehead_skin-ycrcb                POS    HR= 57.86  MAE= 21.09
+W0000 00:00:1796234563.724114   34684 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796234563.825692   42428 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796234563.881689   42428 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  kavan_S1.mp4                 forehead_skin-hsv                  GREEN  HR= 62.89  MAE= 12.83
+  kavan_S1.mp4                 forehead_skin-hsv                  CHROM  HR= 58.70  MAE= 20.26
+  kavan_S1.mp4                 forehead_skin-hsv                  POS    HR= 57.86  MAE= 21.09
+W0000 00:00:1796235144.503456   30716 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796235144.518463   35084 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796235144.539006   28640 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  kavan_S1.mp4                 forehead_skin-none                 GREEN  HR= 62.89  MAE= 12.83
+  kavan_S1.mp4                 forehead_skin-none                 CHROM  HR= 58.70  MAE= 20.26
+  kavan_S1.mp4                 forehead_skin-none                 POS    HR= 57.86  MAE= 21.09
+W0000 00:00:1796235370.224310   43440 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796235370.236465   38560 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796235370.257063    5436 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  kavan_S1.mp4                 cheeks_skin-ycrcb                  GREEN  HR= 67.93  MAE=  4.32
+  kavan_S1.mp4                 cheeks_skin-ycrcb                  CHROM  HR= 66.25  MAE= 26.92
+  kavan_S1.mp4                 cheeks_skin-ycrcb                  POS    HR= 66.25  MAE= 10.15
+W0000 00:00:1796235681.715357   27328 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796235681.728864   33152 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796235681.748988   23712 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.

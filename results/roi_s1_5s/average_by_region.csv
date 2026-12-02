@@ -1,0 +1,16 @@
+roi,method,mean_MAE_bpm
+cheeks,GREEN,20.9
+cheeks,CHROM,16.7
+cheeks,POS,33.0
+forehead,GREEN,19.6
+forehead,CHROM,83.8
+forehead,POS,35.4
+left_cheek,GREEN,16.3
+left_cheek,CHROM,16.5
+left_cheek,POS,23.6
+nose,GREEN,28.6
+nose,CHROM,40.0
+nose,POS,15.1
+right_cheek,GREEN,17.2
+right_cheek,CHROM,16.4
+right_cheek,POS,9.6

@@ -1,0 +1,35 @@
+1 video(s) x 5 config(s) x 3 method(s)
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1796236147.227144   36296 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1796236147.236811   30376 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236147.255169   19744 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  qasim_S1.mp4                 forehead_skin-ycrcb                GREEN  HR= 61.59  MAE= 35.11
+  qasim_S1.mp4                 forehead_skin-ycrcb                CHROM  HR=185.65  MAE= 88.08
+  qasim_S1.mp4                 forehead_skin-ycrcb                POS    HR=186.52  MAE= 88.08
+W0000 00:00:1796236166.672289    6464 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236166.679715   42140 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236166.693806   40784 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  qasim_S1.mp4                 left_cheek_skin-ycrcb              GREEN  HR= 66.80  MAE= 30.77
+  qasim_S1.mp4                 left_cheek_skin-ycrcb              CHROM  HR= 88.49  MAE=  9.08
+  qasim_S1.mp4                 left_cheek_skin-ycrcb              POS    HR= 89.36  MAE=  7.35
+W0000 00:00:1796236185.845847   40140 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236185.854434   32568 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236185.869423   23568 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  qasim_S1.mp4                 right_cheek_skin-ycrcb             GREEN  HR= 61.59  MAE= 35.97
+  qasim_S1.mp4                 right_cheek_skin-ycrcb             CHROM  HR= 92.83  MAE=  4.74
+  qasim_S1.mp4                 right_cheek_skin-ycrcb             POS    HR= 91.96  MAE=  5.61
+W0000 00:00:1796236214.801603   31028 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236214.823393   37000 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236214.857742    9104 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  qasim_S1.mp4                 cheeks_skin-ycrcb                  GREEN  HR= 64.20  MAE= 32.50
+  qasim_S1.mp4                 cheeks_skin-ycrcb                  CHROM  HR= 88.49  MAE=  9.08
+  qasim_S1.mp4                 cheeks_skin-ycrcb                  POS    HR= 86.75  MAE= 10.82
+W0000 00:00:1796236251.864843   28200 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236251.880741   39576 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236251.911907   21452 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  qasim_S1.mp4                 nose_skin-ycrcb                    GREEN  HR= 60.73  MAE= 36.84
+  qasim_S1.mp4                 nose_skin-ycrcb                    CHROM  HR=131.00  MAE= 33.43
+  qasim_S1.mp4                 nose_skin-ycrcb                    POS    HR=117.98  MAE= 20.42
+
+wrote 15 rows to results\roi_s1_5s\qasim_S1.csv
