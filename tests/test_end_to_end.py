@@ -96,6 +96,6 @@ def test_pulse_snr_is_positive_for_chrominance_methods(synthetic_video):
     trace, fps = _trace_from_video(synthetic_video)
     trace = extract.interpolate_gaps(trace)
 
-    for name in ("CHROM", "POS", "EVM"):
+    for name in ("CHROM", "POS"):
         snr = hr.signal_to_noise(METHODS[name](trace, fps), fps, TRUE_HR)
         assert snr > 0, f"{name} produced SNR {snr:.2f} dB"

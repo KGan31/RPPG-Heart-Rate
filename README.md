@@ -71,10 +71,7 @@ No video? Generate one with a known heart rate:
 
 ```bash
 python scripts/make_synthetic_video.py /tmp/synthetic.mp4 --hr 72 --duration 30
-python scripts/run_pipeline.py /tmp/synthetic.mp4 --methods CHROM POS EVM
-
-# Eulerian Video Magnification (Wu et al. 2012) — magnify video & plot pulse
-python scripts/magnify_video.py /tmp/synthetic.mp4 --out /tmp/amplified.mp4 --alpha 50 --plot figures/evm.png
+python scripts/run_pipeline.py /tmp/synthetic.mp4 --methods CHROM POS
 ```
 
 ## Methods

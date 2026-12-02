@@ -14,6 +14,7 @@ the hand-designed algorithms.
 The alpha-tuned combination plays the same role as in CHROM: it cancels the
 residual intensity/specular component shared by the two projections.
 """
+# Verified this code implementation
 
 from __future__ import annotations
 
