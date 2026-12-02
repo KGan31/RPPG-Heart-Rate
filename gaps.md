@@ -13,7 +13,7 @@ This file checks each pulse-extraction method in `rppg/methods/` against the pap
 
 **Status:** `open` · `fixed` · `accepted` (deviation kept on purpose and documented)
 
-Methods covered so far: [PBV](#pbv--de-haan--van-leest-2014), [LGI](#lgi--pilz-et-al-2018). To add a paper, copy the [template](#template-for-the-next-paper) at the end.
+Methods covered so far: [PBV](#pbv--de-haan--van-leest-2014), [LGI](#lgi--pilz-et-al-2018), [ICA](#ica--poh-mcduff--picard-2010). To add a paper, copy the [template](#template-for-the-next-paper) at the end.
 
 > **Update (2026-11-27):** PBV and LGI were rewritten to follow their papers. Every `open` gap below is now `fixed`, `accepted` or `scope`, with a **Resolution** line. Results on real data are in [After the fixes](#after-the-fixes).
 
@@ -201,6 +201,78 @@ Skin segmentation by chroma thresholding, spatial-mean pooling, and the corank-1
 
 ---
 
+## ICA — Poh, McDuff & Picard (2010)
+
+*"Non-contact, automated cardiac pulse measurements using video imaging and blind source separation", Optics Express 18(10), 10762–10774.* Source: the publisher's open-access full text, [doi:10.1364/OE.18.010762](https://doi.org/10.1364/OE.18.010762), §2.1–2.4. Code: [rppg/methods/ica.py](rppg/methods/ica.py).
+
+> **Update (2026-12-02):** ICA was rewritten to follow §2.3. Every gap below is now `fixed` or `accepted`, with a **Resolution** line.
+
+### Procedure checklist
+
+| # | Paper step | Where | Ours (before) | Match now |
+|---|---|---|---|---|
+| 1 | OpenCV Haar face box; ROI = "center 60% width and full height of the box"; previous box reused when no face is found | §2.3 | Shared front end: landmark polygon + skin mask; lost frames interpolated | ⚠️ [ICA-7](#ica-7) |
+| 2 | R, G, B "spatially averaged over all pixels in the ROI" | §2.3 | Same | ✅ |
+| 3 | 30 s moving window, 1 s increment | §2.3 | One ICA over the whole recording | ✅ [ICA-1](#ica-1) |
+| 4 | Per-window normalisation x'ᵢ = (xᵢ − μᵢ)/σᵢ only | eq. 3 | Detrend + z-score + band-pass before ICA | ✅ [ICA-4](#ica-4) |
+| 5 | JADE (Cardoso), 3 components | §2.2–2.3 | FastICA (log-cosh) | ✅ [ICA-3](#ica-3) |
+| 6 | "We always selected the second component" | §2.3 | Most spectrally peaked component | ✅ [ICA-2](#ica-2) |
+| 7 | FFT power spectrum; highest peak in [0.75, 4] Hz | §2.3 | Welch peak in 0.7–4 Hz (shared estimator) | ✅ in `poh_heart_rate`; shared estimator for the benchmark ([ICA-6](#ica-6)) |
+| 8 | Change > 12 bpm from the estimate 1 s earlier → next highest peak within the limit, else keep the previous estimate | §2.3 | Not implemented | ✅ [ICA-5](#ica-5) |
+| 9 | No processing after ICA | §2.3 | Band-pass 0.7–4 Hz | ✅ removed |
+
+### Gaps
+
+#### ICA-1
+**High · fixed — One unmixing for the whole recording instead of a 30 s moving window.**
+
+> **Resolution:** ICA now runs per 30 s window with a 1 s step (`WINDOW_S`, `STEP_S`). `ica_poh` sign-aligns each window's selected component with the signal assembled so far and combines windows by Hann-weighted overlap-add, so ICA still returns a continuous pulse for the shared estimator. `poh_heart_rate` estimates HR per window exactly as the paper does. A clip shorter than 30 s is one window.
+
+- **Paper (§2.3):** "a 30 s moving window with 96.7% overlap (1 s increment)"; the normalisation, ICA and spectrum are computed per window.
+- **Ours:** a single unmixing matrix for the entire video, which cannot follow changes in lighting or pose. On `still.mp4` ICA was the outlier (≈ 60 bpm vs ≈ 90 for the others); whether this fix changes that is not yet measured.
+
+#### ICA-2
+**Medium · fixed — Component selection was not the paper's, and the docstring misdescribed the paper.**
+
+> **Resolution:** default `selection="second"`, as in the paper. The previous rule is kept as `selection="peak"` for comparison. The old docstring said "The paper picks by hand"; the paper automates the choice: "we always selected the second component as the desired source signal".
+
+- "The second component" is only well defined with JADE's output convention (ICA-3).
+- **Evidence — the paper's rule is fragile.** Synthetic sweep (30 s videos at 50/72/100/140 bpm, shared 10 s estimator), MAE in bpm, `second` vs `peak`: default 2% pulse 0.17 vs 0.17; motion ±10 px 0.17 vs 0.17; 0.5% pulse with noise σ 10 0.16 vs 0.16; **strong drift (±20 grey levels) 59.8 vs 0.23**; 0.5% pulse, noise σ 2 11.1 vs 13.2. Under strong drift JADE isolates the drift correctly as component 1 (mixing energy ≈ 2.98), but the pulse and noise components then have almost equal energy (≈ 0.012 each), so which one is "second" is close to arbitrary. In the video sweep it failed at 50 and 72 bpm and worked at 100 and 140; in a trace-level check (`make_rgb_trace`, drift 20) the second component was the noise at 50 and 100 bpm and the pulse at 72. This is a property of the published rule, not of the port. Use `selection="peak"` where robustness matters more than replication, and report which rule produced each number.
+
+#### ICA-3
+**Medium · fixed — FastICA instead of JADE.**
+
+> **Resolution:** `jade()` is a port of Cardoso's reference `jadeR`: whitening, the m(m+1)/2 fourth-order cumulant matrices, Givens-rotation joint diagonalisation, then the reference output convention (rows sorted by decreasing mixing-column energy, first entry of each row non-negative). `test_jade_separates_independent_sources` (|corr| > 0.99 on three mixed non-Gaussian sources) and `test_jade_follows_the_reference_output_convention` pin both.
+
+#### ICA-4
+**Medium · fixed — Detrending and band-pass before ICA.**
+
+> **Resolution:** each window is only z-scored (eq. 3). `test_each_window_is_normalised_as_in_eq3` checks that per-channel gain and offset changes leave the separated sources unchanged.
+
+- Band-passing before ICA changes the statistics the unmixing relies on; detrending is not in this paper (the smoothness-priors detrend is usually credited to the authors' 2011 follow-up).
+
+#### ICA-5
+**Medium · fixed — The 12 bpm outlier rule was missing.**
+
+> **Resolution:** `choose_rate()` implements it (`MAX_JUMP_BPM = 12`); `poh_heart_rate()` applies it per 1 s step; `test_12_bpm_rule` covers all three branches.
+
+- Known weakness of the rule as published: after an abrupt change of more than 12 bpm (e.g. a recording that starts mid-exercise and drops fast), it can hold the old rate. Real heart rate rarely changes that fast within 1 s.
+
+#### ICA-6
+**Low · accepted — The benchmark uses the shared HR estimator, not the paper's.**
+
+- `run_pipeline.py` and `run_benchmark.py` feed `ica_poh`'s pulse to the same 10 s / 1 s Welch estimator as every other method, so the comparison stays fair. The 12 bpm rule and 30 s FFT windows apply only through `poh_heart_rate()`. Report ICA benchmark numbers as "ICA (Poh 2010 extraction, shared HR estimator)".
+
+#### ICA-7
+**Low · accepted — ROI and face handling come from the shared front end.**
+
+- The paper's ROI is the centre 60% width, full height of the Haar box; our Haar fallback `full` region is 60% width × 80% height, and the default is a landmark polygon with a skin mask. A lost face becomes a NaN frame that is interpolated, rather than reusing the previous box. Kept on purpose: every method must see the same trace.
+
+### What already matches
+Spatial averaging of R, G, B over the ROI, three-component unmixing of the normalised traces, and HR as the dominant spectral peak in a 45–240 bpm band.
+
+---
+
 ## Summary and suggested fix order
 
 | ID | Method | Severity | One-line gap | Status |
@@ -219,6 +291,13 @@ Skin segmentation by chroma thresholding, spatial-mean pooling, and the corank-1
 | LGI-5 | LGI | — | Global vs local covariance: global *is* eq. 9 | withdrawn |
 | LGI-6 | LGI | Low | Band / spectral settings | accepted |
 | LGI-7 | LGI | Low | Arbitrary output sign | **fixed** |
+| ICA-1 | ICA | High | One global unmixing instead of 30 s / 1 s windows | **fixed** |
+| ICA-2 | ICA | Medium | Most-peaked component instead of "always the second" | **fixed** (`selection="peak"` kept as option) |
+| ICA-3 | ICA | Medium | FastICA instead of JADE | **fixed** |
+| ICA-4 | ICA | Medium | Detrend + band-pass before ICA (paper: eq. 3 only) | **fixed** |
+| ICA-5 | ICA | Medium | 12 bpm outlier rule missing | **fixed** (`poh_heart_rate`) |
+| ICA-6 | ICA | Low | Benchmark uses the shared HR estimator | accepted |
+| ICA-7 | ICA | Low | ROI / lost-face handling from the shared front end | accepted |
 
 Report notes still needed for every `accepted` item: band, filter, guided-BSS variants, LGI model space. The module docstrings in `pbv.py` and `lgi.py` now describe each paper step with its equation number.
 

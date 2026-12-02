@@ -106,10 +106,12 @@ def standard_preprocess(
 ) -> np.ndarray:
     """Detrend + normalize + bandpass each channel of a (T, 3) RGB trace.
 
-    Applied before the methods that expect clean inputs (GREEN, ICA). CHROM and
-    POS do their own internal filtering on projected signals, so they take the
-    raw trace instead — passing pre-bandpassed data into them changes the
-    variance ratio their alpha tuning depends on.
+    A convenience for experiments; no method calls it. ICA in particular must
+    not: Poh et al. (2010) normalise each window by eq. 3 only, with no
+    detrending or filtering before the unmixing. CHROM and POS do their own
+    internal filtering on projected signals, so they take the raw trace too —
+    passing pre-bandpassed data into them changes the variance ratio their alpha
+    tuning depends on.
     """
     rgb = np.asarray(rgb, dtype=float)
     if rgb.ndim != 2 or rgb.shape[1] != 3:

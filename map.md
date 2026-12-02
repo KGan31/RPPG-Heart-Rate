@@ -74,7 +74,7 @@ RPPG-Heart-Rate/
 │   └── methods/              one algorithm per file, all `method(rgb, fps, **kw) -> pulse`
 │       ├── __init__.py       METHODS registry: name → function
 │       ├── green.py          GREEN  – Verkruysse 2008: green channel only (baseline)
-│       ├── ica.py            ICA    – Poh 2010: blind source separation of RGB
+│       ├── ica.py            ICA    – Poh 2010: per-window JADE, second component, 12 bpm rule
 │       ├── chrom.py          CHROM  – de Haan & Jeanne 2013: two chrominance projections, alpha-tuned
 │       ├── pos.py            POS    – Wang 2017: projection orthogonal to skin tone
 │       ├── lgi.py            LGI    – Pilz 2018: projects out the mean skin-colour (brightness) direction
@@ -149,7 +149,7 @@ RPPG-Heart-Rate/
 - **Measured timing, not header fps** (`io.effective_fps`). Phone video is often variable-frame-rate, and a 5% fps error becomes a 5% heart-rate error.
 - **Lost face → NaN, not a guess.** These frames are interpolated later and counted in `gap_fraction`. `TraceResult.report()` warns when the detection rate is below 90% or more than 20% of frames are gaps.
 - **Backends degrade gracefully.** MediaPipe Tasks (≥1.0, needs the model file), then the legacy `mp.solutions` (<1.0), then a Haar cascade (box-only ROIs). The backend that ran is recorded with each result.
-- **GREEN and ICA** get `filters.standard_preprocess()` (detrend, normalise, bandpass). **CHROM and POS** take the raw trace, because pre-filtering would distort their alpha tuning.
+- **GREEN** detrends, normalises and band-passes the green channel. **ICA** only z-scores each 30 s window (Poh eq. 3), with no filtering before JADE. **CHROM and POS** take the raw trace, because pre-filtering would distort their alpha tuning.
 - **SNR is scored against the ground-truth HR**, not the estimated one, so a method that is confidently wrong isn't rewarded.
 - **Synthetic data can verify methods but can't rank them.** All tests inject a green-dominant pulse (CHROM cancels a pulse that is equal across channels). Ranking the methods needs real video.
 - **Implementations are audited against their papers in [gaps.md](gaps.md).** PBV and LGI were rewritten to follow their papers: PBV is windowed, band-passes `Cn` before solving, and uses the measured signature `[0.33, 0.77, 0.53]`. LGI uses the uncentred raw-RGB projector and reads out the green row. LGI's HR model (eq. 23–31) is not implemented.

@@ -80,7 +80,7 @@ python scripts/run_pipeline.py /tmp/synthetic.mp4 --methods CHROM POS
 | Method | Paper | Idea |
 |---|---|---|
 | `GREEN` | Verkruysse et al. 2008 | Green channel alone; the baseline |
-| `ICA` | Poh et al. 2010 | Blind source separation of RGB |
+| `ICA` | Poh et al. 2010 | JADE on z-scored RGB per 30 s window (1 s step), second component; `poh_heart_rate` adds the 12 bpm rule |
 | `CHROM` | de Haan & Jeanne 2013 | Two chrominance projections, alpha-tuned |
 | `POS` | Wang et al. 2017 | Projection onto the plane orthogonal to skin tone |
 | `LGI` | Pilz et al. 2018 | Projects out the mean skin-colour direction (brightness, shading, motion); feature transform only |
