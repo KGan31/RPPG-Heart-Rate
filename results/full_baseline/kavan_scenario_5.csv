@@ -1,0 +1,7 @@
+video,config,method,fps,detection_rate,gap_fraction,mask_coverage,hr_overall,extract_s,MAE,RMSE,MAPE,PearsonR,Acc@2.5bpm,Bias,LoA_lower,LoA_upper,n_windows,SNR_dB
+kavan_scenario_5.mp4,forehead_skin-ycrcb,GREEN,29.416,1.0,0.0,0.0029,56.02,407.95,27.4917,30.589,29.4047,0.2232,0.0192,-27.4917,-54.0367,-0.9466,52,-6.1068
+kavan_scenario_5.mp4,forehead_skin-ycrcb,ICA,29.416,1.0,0.0,0.0029,48.26,407.95,28.6251,33.6074,30.6401,0.1333,0.0385,-19.1223,-73.819,35.5745,52,-5.0163
+kavan_scenario_5.mp4,forehead_skin-ycrcb,CHROM,29.416,1.0,0.0,0.0029,89.63,407.95,21.6434,29.2164,23.1669,-0.1017,0.0962,-0.577,-58.3885,57.2345,52,-3.0925
+kavan_scenario_5.mp4,forehead_skin-ycrcb,POS,29.416,1.0,0.0,0.0029,61.19,407.95,24.3528,32.3158,26.1843,0.0207,0.0192,-7.3554,-69.6337,54.9229,52,-3.7241
+kavan_scenario_5.mp4,forehead_skin-ycrcb,LGI,29.416,1.0,0.0,0.0029,59.46,407.95,27.5624,33.2807,29.5935,-0.185,0.0192,-15.7745,-73.7722,42.2232,52,-4.0259
+kavan_scenario_5.mp4,forehead_skin-ycrcb,PBV,29.416,1.0,0.0,0.0029,59.46,407.95,23.0225,25.0637,24.759,0.4928,0.0192,-22.0225,-45.7057,1.6606,52,-5.2033

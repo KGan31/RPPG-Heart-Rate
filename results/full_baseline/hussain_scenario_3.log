@@ -1,0 +1,15 @@
+1 video(s) x 1 config(s) x 6 method(s)
+  hussain_scenario_3.mp4: no ground truth, reporting HR only
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1796239803.524000   34456 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1796239803.536443   42068 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796239803.560058   33492 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_scenario_3.mp4       forehead_skin-ycrcb                GREEN  HR= 72.76
+  hussain_scenario_3.mp4       forehead_skin-ycrcb                ICA    HR= 42.45
+  hussain_scenario_3.mp4       forehead_skin-ycrcb                CHROM  HR= 77.96
+  hussain_scenario_3.mp4       forehead_skin-ycrcb                POS    HR= 79.69
+  hussain_scenario_3.mp4       forehead_skin-ycrcb                LGI    HR= 58.90
+  hussain_scenario_3.mp4       forehead_skin-ycrcb                PBV    HR= 74.50
+
+wrote 6 rows to results\full_baseline\hussain_scenario_3.csv

@@ -1,0 +1,7 @@
+video,config,method,fps,detection_rate,gap_fraction,mask_coverage,hr_overall,extract_s,MAE,RMSE,MAPE,PearsonR,Acc@2.5bpm,Bias,LoA_lower,LoA_upper,n_windows,SNR_dB
+hussain_scenario_6.mp4,forehead_skin-ycrcb,GREEN,29.078,1.0,0.0,0.0057,84.34,311.85,12.9294,18.9161,15.0743,0.071,0.2308,-10.5887,-41.6111,20.4336,52,-1.7246
+hussain_scenario_6.mp4,forehead_skin-ycrcb,ICA,29.078,1.0,0.0,0.0057,47.71,311.85,31.298,33.3538,36.7387,0.2417,0.0385,-26.873,-65.9734,12.2275,52,-4.5548
+hussain_scenario_6.mp4,forehead_skin-ycrcb,CHROM,29.078,1.0,0.0,0.0057,82.63,311.85,15.8698,28.6224,18.4475,0.0948,0.3846,11.8389,-39.7353,63.4132,52,-1.4262
+hussain_scenario_6.mp4,forehead_skin-ycrcb,POS,29.078,1.0,0.0,0.0057,82.63,311.85,11.8309,19.3489,13.7639,0.148,0.2885,-3.5934,-41.2211,34.0343,52,-1.5584
+hussain_scenario_6.mp4,forehead_skin-ycrcb,LGI,29.078,1.0,0.0,0.0057,82.63,311.85,13.8927,22.4632,16.0955,0.3946,0.2692,-4.691,-48.1682,38.7861,52,-1.4564
+hussain_scenario_6.mp4,forehead_skin-ycrcb,PBV,29.078,1.0,0.0,0.0057,82.63,311.85,11.5225,17.9374,13.4809,-0.0386,0.2692,-0.7428,-36.2127,34.7271,52,-0.7244

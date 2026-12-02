@@ -1,0 +1,14 @@
+1 video(s) x 1 config(s) x 6 method(s)
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1796238368.548716   30380 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1796238368.563337   41964 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796238368.584549   37984 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  kavan_scenario_3.mp4         forehead_skin-ycrcb                GREEN  HR= 65.39  MAE= 30.29
+  kavan_scenario_3.mp4         forehead_skin-ycrcb                ICA    HR= 42.16  MAE= 39.17
+  kavan_scenario_3.mp4         forehead_skin-ycrcb                CHROM  HR= 67.97  MAE= 18.86
+  kavan_scenario_3.mp4         forehead_skin-ycrcb                POS    HR= 80.02  MAE= 24.57
+  kavan_scenario_3.mp4         forehead_skin-ycrcb                LGI    HR= 49.04  MAE= 23.86
+  kavan_scenario_3.mp4         forehead_skin-ycrcb                PBV    HR= 68.83  MAE= 20.66
+
+wrote 6 rows to results\full_baseline\kavan_scenario_3.csv

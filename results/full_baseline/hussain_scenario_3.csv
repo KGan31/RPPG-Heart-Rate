@@ -1,0 +1,7 @@
+video,config,method,fps,detection_rate,gap_fraction,mask_coverage,hr_overall,extract_s
+hussain_scenario_3.mp4,forehead_skin-ycrcb,GREEN,29.568,1.0,0.0,0.0026,72.76,443.48
+hussain_scenario_3.mp4,forehead_skin-ycrcb,ICA,29.568,1.0,0.0,0.0026,42.45,443.48
+hussain_scenario_3.mp4,forehead_skin-ycrcb,CHROM,29.568,1.0,0.0,0.0026,77.96,443.48
+hussain_scenario_3.mp4,forehead_skin-ycrcb,POS,29.568,1.0,0.0,0.0026,79.69,443.48
+hussain_scenario_3.mp4,forehead_skin-ycrcb,LGI,29.568,1.0,0.0,0.0026,58.9,443.48
+hussain_scenario_3.mp4,forehead_skin-ycrcb,PBV,29.568,1.0,0.0,0.0026,74.5,443.48

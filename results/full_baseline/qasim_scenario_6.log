@@ -1,0 +1,14 @@
+1 video(s) x 1 config(s) x 6 method(s)
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1796239553.191387   23948 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1796239553.211491   35020 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796239553.252383   35020 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  qasim_scenario_6.mp4         forehead_skin-ycrcb                GREEN  HR= 74.16  MAE= 25.75
+  qasim_scenario_6.mp4         forehead_skin-ycrcb                ICA    HR= 42.14  MAE= 32.18
+  qasim_scenario_6.mp4         forehead_skin-ycrcb                CHROM  HR= 64.05  MAE= 31.33
+  qasim_scenario_6.mp4         forehead_skin-ycrcb                POS    HR=103.66  MAE= 27.19
+  qasim_scenario_6.mp4         forehead_skin-ycrcb                LGI    HR= 53.09  MAE= 20.78
+  qasim_scenario_6.mp4         forehead_skin-ycrcb                PBV    HR=101.97  MAE= 33.09
+
+wrote 6 rows to results\full_baseline\qasim_scenario_6.csv

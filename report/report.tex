@@ -1,0 +1,231 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{positioning,arrows.meta}
+\setlength{\parskip}{2pt}
+
+\title{\textbf{Remote Photoplethysmography: Heart Rate from Face Video}\\[3pt]
+\large Digital Image Processing --- Project Report}
+\author{Qasim (roll number) \and Kavan (roll number) \and Hussain (roll number)}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Remote photoplethysmography (rPPG) estimates heart rate from the very small colour changes that blood flow produces in facial skin, using an ordinary camera. We implement six rPPG methods (GREEN, ICA, CHROM, POS, LGI and PBV) behind one configurable image-processing front end covering face landmarking, region-of-interest (ROI) selection, skin segmentation and pixel-quality masking. We record a dataset of three subjects with manually logged reference heart rates and compare the methods on it. We also study the effect of ROI choice and preprocessing.
+On 18 videos, CHROM gave the lowest whole-clip heart-rate error (mean 17.5\,bpm, median 9.0\,bpm), followed by PBV (19.1\,bpm). The after-exercise recordings were the hardest for every method. In a 30\,s study of facial regions and preprocessing on the rest videos, no setting clearly outperformed the others.
+\end{abstract}
+
+\section{Introduction}
+A contact pulse oximeter measures the pulse from changes in light absorption in a fingertip. rPPG attempts the same measurement without contact. The difficulty is scale: the pulse changes skin colour by well under one percent, which is comparable to camera noise and smaller than the changes caused by motion or lighting. Accuracy therefore depends heavily on the image processing that comes before frequency estimation: finding the face, choosing skin pixels and averaging them so that noise cancels while the common pulse survives.
+
+The aims of this project are (i) to implement established rPPG methods from their papers, (ii) to compare them on identical inputs, (iii) to examine which facial region and preprocessing settings help, and (iv) to evaluate on our own recordings.
+
+\section{Background}
+Verkruysse et al.~\cite{verkruysse} showed that the green channel of a consumer camera carries a pulse signal, because haemoglobin absorbs green light strongly. Poh et al.~\cite{poh} treated the colour channels as mixtures of sources and separated them with independent component analysis (ICA). Later methods use an optical model of skin. CHROM~\cite{chrom} builds chrominance signals that suppress specular reflection. PBV~\cite{pbv} uses the known colour signature of blood-volume change. POS~\cite{pos} projects onto a plane orthogonal to the skin tone. LGI~\cite{lgi} seeks features invariant to local transformations caused by motion and lighting.
+
+\section{Methodology}
+\subsection{Pipeline}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=6mm and 7mm,
+  box/.style={draw,rounded corners,align=center,minimum height=9mm,minimum width=27mm,font=\small,fill=blue!6},
+  sig/.style={box,fill=orange!12},
+  >={Stealth}]
+\node[box] (v) {Face video};
+\node[box,right=of v] (f) {Face landmarks\\(MediaPipe)};
+\node[box,right=of f] (r) {ROI polygon};
+\node[box,right=of r] (s) {Skin +\\quality mask};
+\node[box,below=of s] (m) {Spatial mean\\$x(t)=[R,G,B]$};
+\node[sig,left=of m] (p) {Pulse method\\(one of six)};
+\node[sig,left=of p] (w) {Welch spectrum\\0.7--4 Hz};
+\node[sig,left=of w] (h) {Heart rate\\(bpm)};
+\draw[->] (v)--(f); \draw[->] (f)--(r); \draw[->] (r)--(s); \draw[->] (s)--(m);
+\draw[->] (m)--(p); \draw[->] (p)--(w); \draw[->] (w)--(h);
+\end{tikzpicture}
+\caption{Processing pipeline. Blue: image-processing stages. Orange: temporal stages.}
+\end{figure}
+
+\textbf{Face and ROI.} MediaPipe face landmarks~\cite{mediapipe} define polygonal ROIs that follow the face: forehead, left cheek, right cheek, both cheeks and nose.
+
+\textbf{Skin segmentation.} Pixels are kept using YCrCb thresholds ($133\le C_r\le173$, $77\le C_b\le127$)~\cite{chai}, HSV thresholds, or no skin rule. Optional morphological opening and closing removes speckle and fills holes.
+
+\textbf{Quality mask.} Pixels clipped or under-exposed in any channel (outside 15--240) are rejected.
+
+\textbf{Pooling.} The mean RGB value of the remaining pixels gives one sample per frame. Missed frames are interpolated, and the trace is resampled to a uniform rate measured from frame timestamps.
+
+\subsection{Pulse extraction methods}
+All methods take the same $(T\times3)$ RGB trace. Filtering uses a fourth-order zero-phase Butterworth band-pass of 0.7--4\,Hz.
+
+\textbf{GREEN}~\cite{verkruysse}. The green channel is detrended~\cite{tarvainen}, normalised and band-passed. It is the baseline.
+
+\textbf{ICA}~\cite{poh}. In 30\,s windows with a 1\,s step, each channel is normalised to zero mean and unit variance and unmixed with JADE~\cite{jade}. The second component is taken as the pulse, and windows are combined by overlap-add. We use our common spectral estimator rather than the paper's peak-tracking rule.
+
+\textbf{CHROM}~\cite{chrom}. With mean-normalised channels $R_n,G_n,B_n$, in 1.6\,s windows,
+\[X=3R_n-2G_n,\quad Y=1.5R_n+G_n-1.5B_n,\quad S=X_f-\alpha Y_f,\quad \alpha=\sigma(X_f)/\sigma(Y_f),\]
+where the subscript $f$ denotes band-pass filtering.
+
+\textbf{POS}~\cite{pos}. In a sliding 1.6\,s window of normalised channels,
+\[S_1=G_n-B_n,\quad S_2=-2R_n+G_n+B_n,\quad h=S_1+\frac{\sigma(S_1)}{\sigma(S_2)}S_2 .\]
+The mean-removed windows $h$ are overlap-added and band-passed.
+
+\textbf{LGI}~\cite{lgi}. The leading eigenvector $v$ of the uncentred matrix $C=\frac1T\sum_t x_t x_t^{\top}$ is mainly the skin-colour and brightness direction. It is removed by $\tilde x=(I-vv^{\top})x$, and the green row of $\tilde x$ is the pulse. We implement this feature transform only, not the paper's heart-rate model.
+
+\textbf{PBV}~\cite{pbv}. In 3\,s windows, normalised and band-limited channels $C_n$ are weighted by
+\[W=k\,P_{bv}\,(C_nC_n^{\top})^{-1},\qquad S=WC_n,\qquad P_{bv}\propto[0.33,\,0.77,\,0.53],\]
+with $k$ chosen so that $\lVert W\rVert=1$. The signature is a published value~\cite{pos}, not calibrated to our camera.
+
+\subsection{Heart-rate estimation and metrics}
+Heart rate is the frequency of the largest Welch spectrum peak in 0.7--4\,Hz (zero-padded), computed over 10\,s windows with a 1\,s stride. The reference is linearly interpolated at each window centre. The region and ablation studies report mean absolute error (MAE) over these windows and the pulse signal-to-noise ratio (SNR)~\cite{chrom}. The full-video comparison uses one estimate per clip (Section~\ref{sec:full}).
+
+\section{Dataset}
+\textbf{Link:} \url{https://drive.google.com/drive/folders/1EAV6i1Vo2Ly78KANXLMJ2OlAr5GIWqax}
+
+The script \texttt{scripts/fetch\_and\_run.py} in the project repository downloads this folder and runs the benchmark on every video.
+
+We recorded 18 portrait $1080\times1920$ videos at about 28--30\,fps on 28 November 2026: three subjects (A, B, C), one video per scenario (Table~\ref{tab:scen}). Clips are 31--92\,s long.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{cll}
+\toprule
+Scenario & Condition & Purpose\\
+\midrule
+S1 & Rest & Baseline\\
+S2 & After exercise & Raised, changing heart rate\\
+S3 & Talking & Mouth and cheek motion\\
+S4 & Head motion & Rigid motion\\
+S5 & Dim light & Low signal\\
+S6 & Side light & Uneven illumination\\
+\bottomrule
+\end{tabular}
+\caption{Recording conditions.}
+\label{tab:scen}
+\end{table}
+
+\textbf{Reference heart rate.} Readings were noted by hand during recording as timestamped chat messages with one-second resolution. Each reading's time is the message time minus the video start time, taken from video metadata (end time minus duration). For three videos (subject A, S3 and S4; subject B, S3) the readings were sent minutes after recording, so their timing is unreliable. These three are used only in the whole-clip comparison, which needs the average reading but not its timing. Typing delay is not corrected, so the reference is approximate.
+
+\section{Results}
+\subsection{Comparison of methods on full videos}\label{sec:full}
+For each of the 18 videos, one heart rate is estimated from the spectrum of the whole clip (forehead ROI, YCrCb mask, morphology and quality mask on) and compared with the mean of that clip's reference readings. The error is the absolute difference. This measures average heart rate only, not how well a method tracks changes within a clip.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+Method & Mean error & Median error & RMSE & Within 5\,bpm\\
+\midrule
+CHROM & \textbf{17.5} & \textbf{9.0} & \textbf{24.6} & \textbf{7/18}\\
+PBV & 19.1 & 14.8 & 25.8 & 3/18\\
+POS & 24.8 & 23.4 & 33.0 & 4/18\\
+GREEN & 29.2 & 28.9 & 35.8 & 1/18\\
+LGI & 32.5 & 31.4 & 38.0 & 2/18\\
+ICA & 43.8 & 40.9 & 47.1 & 0/18\\
+\bottomrule
+\end{tabular}
+\caption{Whole-clip heart-rate error (bpm) over 18 videos.}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lcccccc}
+\toprule
+Scenario & GREEN & ICA & CHROM & POS & LGI & PBV\\
+\midrule
+S1 Rest & 11.6 & 35.0 & 18.2 & 26.0 & 26.0 & \textbf{10.6}\\
+S2 After exercise & 63.8 & 67.9 & 49.4 & 66.1 & 66.6 & \textbf{48.6}\\
+S3 Talking & 14.1 & 43.8 & 10.9 & \textbf{7.7} & 24.7 & 14.3\\
+S4 Head motion & 36.2 & 38.3 & \textbf{12.2} & 18.0 & 35.7 & 16.8\\
+S5 Dim light & 31.0 & 33.5 & \textbf{2.7} & 11.6 & 16.6 & 16.6\\
+S6 Side light & 18.7 & 44.2 & 11.3 & 19.3 & 25.2 & \textbf{8.0}\\
+\bottomrule
+\end{tabular}
+\caption{Mean whole-clip error (bpm) by scenario, three videos each.}
+\end{table}
+
+Over 10\,s windows, on the 15 videos with reliable timing, MAE ranged from 25.5\,bpm (PBV) to 39.0\,bpm (ICA). This is higher than the whole-clip error, so the estimates vary considerably from window to window.
+
+\subsection{Region-of-interest study}
+The rest video (S1) of each subject was cut to its first 30\,s and evaluated over 10\,s windows with a 1\,s stride (20 windows per setting). The clips contain 4, 7 and 10 reference readings for subjects A, B and C.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccccc}
+\toprule
+ROI & GREEN & CHROM & POS & Mean MAE & SNR (dB)\\
+\midrule
+Left cheek & 19.7 & 20.8 & \textbf{16.7} & \textbf{19.1} & \textbf{$-2.8$}\\
+Forehead & 20.5 & 19.6 & 17.6 & 19.2 & $-3.8$\\
+Both cheeks & 20.8 & 19.5 & 20.4 & 20.2 & $-3.6$\\
+Right cheek & 24.0 & 19.8 & 25.0 & 22.9 & $-4.3$\\
+Nose & 23.0 & 19.9 & 26.4 & 23.1 & $-4.4$\\
+\bottomrule
+\end{tabular}
+\caption{MAE (bpm) by region, averaged over three subjects (first 30\,s of S1; YCrCb mask).}
+\end{table}
+
+\subsection{Preprocessing ablation}
+On the same 30\,s clips, every combination of ROI (forehead, both cheeks), skin rule, morphology and quality mask was run with GREEN, CHROM and POS (24 settings $\times$ 3 methods).
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{ll}
+\toprule
+Factor & Mean MAE (bpm)\\
+\midrule
+Method: CHROM / POS / GREEN & 18.7 / 18.8 / 19.8\\
+ROI: both cheeks / forehead & 18.9 / 19.3\\
+Skin rule: none / YCrCb / HSV & 18.8 / 19.1 / 19.4\\
+Morphology: on / off & 19.0 / 19.2\\
+Quality mask: off / on & 18.5 / 19.7\\
+\bottomrule
+\end{tabular}
+\caption{Each row averages over all other settings (three subjects, first 30\,s of S1).}
+\end{table}
+
+The best single setting (both cheeks, no skin rule, no quality mask, CHROM) reached 15.5\,bpm and the worst 23.3\,bpm. Every factor changed the mean error by at most 1.2\,bpm. The pulse SNR was negative for every region and setting, meaning the heart-rate peak was weaker than the rest of the band, so these small differences are within the noise.
+
+\section{Final Findings}
+\begin{itemize}
+\item \textbf{CHROM and PBV performed best} on the 18 full videos (mean whole-clip error 17.5 and 19.1\,bpm). Even CHROM was within 5\,bpm on only 7 of 18 videos, so the system is not accurate enough for measurement use.
+\item \textbf{ICA performed worst} (43.8\,bpm), well behind the green-channel baseline.
+\item \textbf{Exercise was the hardest condition}, with mean errors of 49--68\,bpm. The heart rate changes during these clips, so one whole-clip value is a poor summary, and typing delay in the reference matters more.
+\item \textbf{No region or preprocessing setting stood out} in the 30\,s study: all mean errors lay between 18 and 23\,bpm and the pulse SNR was negative throughout. A cheek advantage seen in an earlier 5\,s trial did not hold at 30\,s.
+\item \textbf{Estimates are unstable over time:} window-level error (25--39\,bpm) is well above whole-clip error.
+\end{itemize}
+
+\textbf{Limitations.} There are only three subjects and 18 videos. The reference is hand-logged and can lag the true value, which matters most when heart rate changes quickly. The ROI and ablation study used only the first 30\,s of three rest videos. One video pair (subject B, S5 and S6) appears to have swapped labels, so conclusions for those two conditions are not reliable.
+
+\textbf{Future work.} Record a synchronised contact PPG signal, repeat the ROI and ablation study on all scenarios at full length, and calibrate $P_{bv}$ for the camera.
+
+\section*{Contributions}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{ll}
+\toprule
+Member & Methods implemented\\
+\midrule
+Qasim & GREEN~\cite{verkruysse}, ICA~\cite{poh}\\
+Kavan & CHROM~\cite{chrom}, POS~\cite{pos}\\
+Hussain & LGI~\cite{lgi}, PBV~\cite{pbv}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}\small
+\bibitem{verkruysse} W. Verkruysse, L. O. Svaasand and J. S. Nelson, ``Remote plethysmographic imaging using ambient light,'' \emph{Optics Express}, 16(26), 2008.
+\bibitem{poh} M.-Z. Poh, D. J. McDuff and R. W. Picard, ``Non-contact, automated cardiac pulse measurements using video imaging and blind source separation,'' \emph{Optics Express}, 18(10), 2010.
+\bibitem{chrom} G. de Haan and V. Jeanne, ``Robust pulse rate from chrominance-based rPPG,'' \emph{IEEE Trans. Biomed. Eng.}, 60(10), 2013.
+\bibitem{pbv} G. de Haan and A. van Leest, ``Improved motion robustness of remote-PPG by using the blood volume pulse signature,'' \emph{Physiol. Meas.}, 35(9), 2014.
+\bibitem{pos} W. Wang, A. C. den Brinker, S. Stuijk and G. de Haan, ``Algorithmic principles of remote PPG,'' \emph{IEEE Trans. Biomed. Eng.}, 64(7), 2017.
+\bibitem{lgi} C. S. Pilz, S. Zaunseder, J. Krajewski and V. Blazek, ``Local group invariance for heart rate estimation from face videos in the wild,'' \emph{CVPR Workshops}, 2018.
+\bibitem{tarvainen} M. P. Tarvainen, P. O. Ranta-aho and P. A. Karjalainen, ``An advanced detrending method with application to HRV analysis,'' \emph{IEEE Trans. Biomed. Eng.}, 49(2), 2002.
+\bibitem{chai} D. Chai and K. N. Ngan, ``Face segmentation using skin-color map in videophone applications,'' \emph{IEEE Trans. Circuits Syst. Video Technol.}, 9(4), 1999.
+\bibitem{jade} J.-F. Cardoso and A. Souloumiac, ``Blind beamforming for non-Gaussian signals,'' \emph{IEE Proceedings F}, 140(6), 1993.
+\bibitem{mediapipe} Y. Kartynnik, A. Ablavatski, I. Grishchenko and M. Grundmann, ``Real-time facial surface geometry from monocular video on mobile GPUs,'' \emph{CVPR Workshops}, 2019.
+\end{thebibliography}
+\end{document}

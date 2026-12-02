@@ -1,0 +1,15 @@
+1 video(s) x 1 config(s) x 6 method(s)
+  qasim_scenario_4.mp4: no ground truth, reporting HR only
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1796239303.338020   35300 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1796239303.356975    8220 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796239303.382991   43432 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  qasim_scenario_4.mp4         forehead_skin-ycrcb                GREEN  HR= 48.05
+  qasim_scenario_4.mp4         forehead_skin-ycrcb                ICA    HR= 48.92
+  qasim_scenario_4.mp4         forehead_skin-ycrcb                CHROM  HR= 82.11
+  qasim_scenario_4.mp4         forehead_skin-ycrcb                POS    HR= 55.91
+  qasim_scenario_4.mp4         forehead_skin-ycrcb                LGI    HR= 48.05
+  qasim_scenario_4.mp4         forehead_skin-ycrcb                PBV    HR= 56.78
+
+wrote 6 rows to results\full_baseline\qasim_scenario_4.csv

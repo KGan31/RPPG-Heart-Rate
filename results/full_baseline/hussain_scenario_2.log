@@ -4,3 +4,11 @@ W0000 00:00:1796237724.991355   22248 face_landmarker_graph.cc:181] Sets FaceBle
 INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
 W0000 00:00:1796237725.029749   27536 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
 W0000 00:00:1796237725.047668   36944 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_scenario_2.mp4       forehead_skin-ycrcb                GREEN  HR= 58.17  MAE= 66.36
+  hussain_scenario_2.mp4       forehead_skin-ycrcb                ICA    HR= 42.54  MAE= 73.05
+  hussain_scenario_2.mp4       forehead_skin-ycrcb                CHROM  HR= 84.22  MAE= 51.01
+  hussain_scenario_2.mp4       forehead_skin-ycrcb                POS    HR= 59.04  MAE= 70.22
+  hussain_scenario_2.mp4       forehead_skin-ycrcb                LGI    HR= 59.04  MAE= 70.32
+  hussain_scenario_2.mp4       forehead_skin-ycrcb                PBV    HR= 69.46  MAE= 55.10
+
+wrote 6 rows to results\full_baseline\hussain_scenario_2.csv

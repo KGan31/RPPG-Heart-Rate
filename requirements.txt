@@ -17,3 +17,4 @@ tqdm>=4.65
 
 # Testing
 pytest>=7.4
+gdown>=5.0

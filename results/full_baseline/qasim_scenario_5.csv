@@ -1,0 +1,7 @@
+video,config,method,fps,detection_rate,gap_fraction,mask_coverage,hr_overall,extract_s,MAE,RMSE,MAPE,PearsonR,Acc@2.5bpm,Bias,LoA_lower,LoA_upper,n_windows,SNR_dB
+qasim_scenario_5.mp4,forehead_skin-ycrcb,GREEN,28.968,1.0,0.0,0.0067,51.77,302.01,24.0562,27.3872,26.2333,0.1157,0.0192,-22.2435,-53.8653,9.3782,52,-5.4959
+qasim_scenario_5.mp4,forehead_skin-ycrcb,ICA,28.968,1.0,0.0,0.0067,72.14,302.01,22.3614,26.9033,24.3188,-0.0612,0.0,-15.4705,-59.0316,28.0906,52,-4.2357
+qasim_scenario_5.mp4,forehead_skin-ycrcb,CHROM,28.968,1.0,0.0,0.0067,89.11,302.01,15.66,23.5517,17.3392,-0.2213,0.25,6.0728,-38.9628,51.1083,52,-2.6476
+qasim_scenario_5.mp4,forehead_skin-ycrcb,POS,28.968,1.0,0.0,0.0067,89.11,302.01,23.8068,32.587,26.3004,-0.1049,0.25,-5.1232,-68.8149,58.5685,52,-3.2643
+qasim_scenario_5.mp4,forehead_skin-ycrcb,LGI,28.968,1.0,0.0,0.0067,89.11,302.01,22.5612,28.3405,25.0112,0.4292,0.1346,-16.4007,-62.1436,29.3421,52,-3.3911
+qasim_scenario_5.mp4,forehead_skin-ycrcb,PBV,28.968,1.0,0.0,0.0067,89.11,302.01,20.6262,27.9773,22.8067,-0.3559,0.1731,5.322,-49.0375,59.6815,52,-2.5182

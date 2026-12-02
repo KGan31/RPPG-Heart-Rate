@@ -52,6 +52,22 @@ are in use:
 > unavailable on it. Install `opencv-python` (or `opencv-contrib-python`, which
 > MediaPipe pulls in anyway).
 
+## Dataset
+
+Videos: <https://drive.google.com/drive/folders/1EAV6i1Vo2Ly78KANXLMJ2OlAr5GIWqax>
+
+Download them and run all six methods on every video (run the install steps first):
+
+```bash
+python scripts/fetch_and_run.py
+python scripts/fetch_and_run.py --config configs/ablation.yaml   # preprocessing ablation
+python scripts/fetch_and_run.py --config configs/roi_study.yaml  # region study
+```
+
+Videos go to `data/drive/` and results to `results/drive/`. Add `--skip-download`
+to reuse downloaded files. The Drive folder must be shared as "Anyone with the
+link". A full run on 1080p video takes hours.
+
 ## Use
 
 ```bash
