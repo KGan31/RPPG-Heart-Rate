@@ -1,0 +1,35 @@
+1 video(s) x 5 config(s) x 3 method(s)
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1796236736.361088   33992 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1796236736.381434   39172 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236736.413570   12928 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               forehead_skin-ycrcb                GREEN  HR= 56.51  MAE= 21.49
+  hussain_S1.mp4               forehead_skin-ycrcb                CHROM  HR=149.83  MAE= 69.27
+  hussain_S1.mp4               forehead_skin-ycrcb                POS    HR= 76.20  MAE=  3.51
+W0000 00:00:1796236771.149251    9096 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236771.163932   30348 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236771.206106   30348 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               left_cheek_skin-ycrcb              GREEN  HR= 71.06  MAE=  9.50
+  hussain_S1.mp4               left_cheek_skin-ycrcb              CHROM  HR=111.30  MAE= 31.59
+  hussain_S1.mp4               left_cheek_skin-ycrcb              POS    HR=113.02  MAE= 33.31
+W0000 00:00:1796236805.901286   41680 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236805.909431   30536 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236805.923064   20520 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               right_cheek_skin-ycrcb             GREEN  HR= 90.76  MAE= 10.19
+  hussain_S1.mp4               right_cheek_skin-ycrcb             CHROM  HR= 68.49  MAE= 10.36
+  hussain_S1.mp4               right_cheek_skin-ycrcb             POS    HR= 67.64  MAE= 12.07
+W0000 00:00:1796236826.334995   41028 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236826.356868   42428 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236826.370634   42428 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               cheeks_skin-ycrcb                  GREEN  HR= 48.80  MAE= 30.05
+  hussain_S1.mp4               cheeks_skin-ycrcb                  CHROM  HR=112.16  MAE= 33.31
+  hussain_S1.mp4               cheeks_skin-ycrcb                  POS    HR=160.11  MAE= 79.54
+W0000 00:00:1796236845.261183   35048 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236845.269510   22360 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236845.282873   33300 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               nose_skin-ycrcb                    GREEN  HR=119.87  MAE= 41.01
+  hussain_S1.mp4               nose_skin-ycrcb                    CHROM  HR=165.24  MAE= 85.53
+  hussain_S1.mp4               nose_skin-ycrcb                    POS    HR=103.60  MAE= 23.89
+
+wrote 15 rows to results\roi_s1_5s\hussain_S1.csv

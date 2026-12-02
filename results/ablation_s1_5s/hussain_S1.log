@@ -1,0 +1,149 @@
+1 video(s) x 24 config(s) x 3 method(s)
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1796236283.022851   42024 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1796236283.034239   34988 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236283.048698   36708 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               forehead_skin-ycrcb                GREEN  HR= 56.51  MAE= 21.49
+  hussain_S1.mp4               forehead_skin-ycrcb                CHROM  HR=149.83  MAE= 69.27
+  hussain_S1.mp4               forehead_skin-ycrcb                POS    HR= 76.20  MAE=  3.51
+W0000 00:00:1796236302.071241   38980 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236302.080885    8460 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236302.107196   33680 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               forehead_skin-hsv                  GREEN  HR= 56.51  MAE= 21.49
+  hussain_S1.mp4               forehead_skin-hsv                  CHROM  HR=149.83  MAE= 69.27
+  hussain_S1.mp4               forehead_skin-hsv                  POS    HR= 76.20  MAE=  3.51
+W0000 00:00:1796236333.309874   31732 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236333.330782   32876 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236333.360624   10932 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               forehead_skin-none                 GREEN  HR= 56.51  MAE= 21.49
+  hussain_S1.mp4               forehead_skin-none                 CHROM  HR=149.83  MAE= 69.27
+  hussain_S1.mp4               forehead_skin-none                 POS    HR= 76.20  MAE=  3.51
+W0000 00:00:1796236359.975620   41212 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236359.995178   12600 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236360.022497   43796 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               cheeks_skin-ycrcb                  GREEN  HR= 48.80  MAE= 30.05
+  hussain_S1.mp4               cheeks_skin-ycrcb                  CHROM  HR=112.16  MAE= 33.31
+  hussain_S1.mp4               cheeks_skin-ycrcb                  POS    HR=160.11  MAE= 79.54
+W0000 00:00:1796236394.713609   10468 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236394.729128   32972 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236394.758843   32972 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               cheeks_skin-hsv                    GREEN  HR=117.30  MAE= 38.44
+  hussain_S1.mp4               cheeks_skin-hsv                    CHROM  HR= 69.35  MAE= 10.36
+  hussain_S1.mp4               cheeks_skin-hsv                    POS    HR= 65.93  MAE= 79.54
+W0000 00:00:1796236427.474421   11380 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236427.492121   36324 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236427.529245   35172 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               cheeks_skin-none                   GREEN  HR= 47.95  MAE= 31.76
+  hussain_S1.mp4               cheeks_skin-none                   CHROM  HR=113.02  MAE= 33.31
+  hussain_S1.mp4               cheeks_skin-none                   POS    HR=160.11  MAE= 79.54
+W0000 00:00:1796236451.101119   26100 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236451.106615   21412 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236451.115523   21412 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               forehead_skin-ycrcb_noqc           GREEN  HR= 56.51  MAE= 21.49
+  hussain_S1.mp4               forehead_skin-ycrcb_noqc           CHROM  HR=149.83  MAE= 69.27
+  hussain_S1.mp4               forehead_skin-ycrcb_noqc           POS    HR= 76.20  MAE=  3.51
+W0000 00:00:1796236462.894540   38008 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236462.902705   42536 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236462.915467   42536 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               forehead_skin-hsv_noqc             GREEN  HR= 56.51  MAE= 21.49
+  hussain_S1.mp4               forehead_skin-hsv_noqc             CHROM  HR=149.83  MAE= 69.27
+  hussain_S1.mp4               forehead_skin-hsv_noqc             POS    HR= 76.20  MAE=  3.51
+W0000 00:00:1796236472.812812   11128 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236472.822593   19164 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236472.837943   19164 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               forehead_skin-none_noqc            GREEN  HR= 56.51  MAE= 21.49
+  hussain_S1.mp4               forehead_skin-none_noqc            CHROM  HR=149.83  MAE= 69.27
+  hussain_S1.mp4               forehead_skin-none_noqc            POS    HR= 76.20  MAE=  3.51
+W0000 00:00:1796236480.803394   40052 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236480.811985   39640 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236480.826704   39640 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               cheeks_skin-ycrcb_noqc             GREEN  HR= 55.65  MAE= 24.06
+  hussain_S1.mp4               cheeks_skin-ycrcb_noqc             CHROM  HR=111.30  MAE= 31.59
+  hussain_S1.mp4               cheeks_skin-ycrcb_noqc             POS    HR=160.11  MAE= 79.54
+W0000 00:00:1796236492.594529   20648 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236492.610508    3568 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236492.640130    6744 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               cheeks_skin-hsv_noqc               GREEN  HR=117.30  MAE= 38.44
+  hussain_S1.mp4               cheeks_skin-hsv_noqc               CHROM  HR= 69.35  MAE= 10.36
+  hussain_S1.mp4               cheeks_skin-hsv_noqc               POS    HR= 65.93  MAE= 13.78
+W0000 00:00:1796236511.401429   40220 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236511.417034   21760 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236511.447813   31756 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               cheeks_skin-none_noqc              GREEN  HR= 50.51  MAE= 27.48
+  hussain_S1.mp4               cheeks_skin-none_noqc              CHROM  HR=113.02  MAE= 34.16
+  hussain_S1.mp4               cheeks_skin-none_noqc              POS    HR=160.11  MAE= 79.54
+W0000 00:00:1796236525.474407   33316 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236525.500149    4248 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236525.540446    4248 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               forehead_skin-ycrcb_nomorph        GREEN  HR= 56.51  MAE= 21.49
+  hussain_S1.mp4               forehead_skin-ycrcb_nomorph        CHROM  HR=149.83  MAE= 69.27
+  hussain_S1.mp4               forehead_skin-ycrcb_nomorph        POS    HR= 76.20  MAE=  3.51
+W0000 00:00:1796236557.432825   31192 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236557.450767   30288 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236557.480517   42820 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               forehead_skin-hsv_nomorph          GREEN  HR= 56.51  MAE= 21.49
+  hussain_S1.mp4               forehead_skin-hsv_nomorph          CHROM  HR=149.83  MAE= 69.27
+  hussain_S1.mp4               forehead_skin-hsv_nomorph          POS    HR= 76.20  MAE=  3.51
+W0000 00:00:1796236584.669306   41520 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236584.684404   37404 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236584.713854   37404 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               forehead_skin-none_nomorph         GREEN  HR= 56.51  MAE= 21.49
+  hussain_S1.mp4               forehead_skin-none_nomorph         CHROM  HR=149.83  MAE= 69.27
+  hussain_S1.mp4               forehead_skin-none_nomorph         POS    HR= 76.20  MAE=  3.51
+W0000 00:00:1796236612.268889   43876 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236612.284898   43300 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236612.311060   38416 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               cheeks_skin-ycrcb_nomorph          GREEN  HR= 47.95  MAE= 31.76
+  hussain_S1.mp4               cheeks_skin-ycrcb_nomorph          CHROM  HR=112.16  MAE= 32.45
+  hussain_S1.mp4               cheeks_skin-ycrcb_nomorph          POS    HR=160.11  MAE= 79.54
+W0000 00:00:1796236643.271124   38924 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236643.285607    4800 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236643.313334    4800 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               cheeks_skin-hsv_nomorph            GREEN  HR=118.15  MAE= 38.44
+  hussain_S1.mp4               cheeks_skin-hsv_nomorph            CHROM  HR= 67.64  MAE= 11.22
+  hussain_S1.mp4               cheeks_skin-hsv_nomorph            POS    HR=159.25  MAE= 79.54
+W0000 00:00:1796236660.453747    2636 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236660.460063   37124 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236660.473769   37124 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               cheeks_skin-none_nomorph           GREEN  HR= 47.95  MAE= 31.76
+  hussain_S1.mp4               cheeks_skin-none_nomorph           CHROM  HR=113.02  MAE= 33.31
+  hussain_S1.mp4               cheeks_skin-none_nomorph           POS    HR=160.11  MAE= 79.54
+W0000 00:00:1796236674.551281    3188 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236674.559323   15784 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236674.574382   15784 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               forehead_skin-ycrcb_nomorph_noqc   GREEN  HR= 56.51  MAE= 21.49
+  hussain_S1.mp4               forehead_skin-ycrcb_nomorph_noqc   CHROM  HR=149.83  MAE= 69.27
+  hussain_S1.mp4               forehead_skin-ycrcb_nomorph_noqc   POS    HR= 76.20  MAE=  3.51
+W0000 00:00:1796236684.467816   33504 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236684.475241   34436 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236684.501461   34436 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               forehead_skin-hsv_nomorph_noqc     GREEN  HR= 56.51  MAE= 21.49
+  hussain_S1.mp4               forehead_skin-hsv_nomorph_noqc     CHROM  HR=149.83  MAE= 69.27
+  hussain_S1.mp4               forehead_skin-hsv_nomorph_noqc     POS    HR= 76.20  MAE=  3.51
+W0000 00:00:1796236692.743476    1236 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236692.750498   32488 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236692.763739   27116 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               forehead_skin-none_nomorph_noqc    GREEN  HR= 56.51  MAE= 21.49
+  hussain_S1.mp4               forehead_skin-none_nomorph_noqc    CHROM  HR=149.83  MAE= 69.27
+  hussain_S1.mp4               forehead_skin-none_nomorph_noqc    POS    HR= 76.20  MAE=  3.51
+W0000 00:00:1796236699.956380   14652 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236699.967270   26132 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236699.984674   26132 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               cheeks_skin-ycrcb_nomorph_noqc     GREEN  HR= 53.94  MAE= 24.92
+  hussain_S1.mp4               cheeks_skin-ycrcb_nomorph_noqc     CHROM  HR=111.30  MAE= 31.59
+  hussain_S1.mp4               cheeks_skin-ycrcb_nomorph_noqc     POS    HR=160.11  MAE= 79.54
+W0000 00:00:1796236710.233164   29180 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236710.240899   28020 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236710.253204   28020 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               cheeks_skin-hsv_nomorph_noqc       GREEN  HR=118.15  MAE= 38.44
+  hussain_S1.mp4               cheeks_skin-hsv_nomorph_noqc       CHROM  HR= 67.64  MAE= 11.22
+  hussain_S1.mp4               cheeks_skin-hsv_nomorph_noqc       POS    HR=159.25  MAE= 79.54
+W0000 00:00:1796236718.765547   37584 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796236718.772174   40924 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796236718.784437   40924 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  hussain_S1.mp4               cheeks_skin-none_nomorph_noqc      GREEN  HR= 50.51  MAE= 27.48
+  hussain_S1.mp4               cheeks_skin-none_nomorph_noqc      CHROM  HR=113.02  MAE= 34.16
+  hussain_S1.mp4               cheeks_skin-none_nomorph_noqc      POS    HR=160.11  MAE= 79.54
+
+wrote 72 rows to results\ablation_s1_5s\hussain_S1.csv

@@ -1,0 +1,35 @@
+1 video(s) x 5 config(s) x 3 method(s)
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1796237347.244035   36040 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1796237347.254386   39688 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796237347.268413   39688 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  kavan_S1.mp4                 forehead_skin-ycrcb                GREEN  HR= 72.13  MAE=  2.27
+  kavan_S1.mp4                 forehead_skin-ycrcb                CHROM  HR=167.48  MAE= 93.91
+  kavan_S1.mp4                 forehead_skin-ycrcb                POS    HR= 60.52  MAE= 14.71
+W0000 00:00:1796237375.610944   39980 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796237375.624868   41788 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796237375.649207   23268 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  kavan_S1.mp4                 left_cheek_skin-ycrcb              GREEN  HR= 82.91  MAE=  8.51
+  kavan_S1.mp4                 left_cheek_skin-ycrcb              CHROM  HR= 66.33  MAE=  8.90
+  kavan_S1.mp4                 left_cheek_skin-ycrcb              POS    HR=103.64  MAE= 30.07
+W0000 00:00:1796237409.395948    9184 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796237409.409401   10464 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796237409.436283   34368 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  kavan_S1.mp4                 right_cheek_skin-ycrcb             GREEN  HR= 67.99  MAE=  5.59
+  kavan_S1.mp4                 right_cheek_skin-ycrcb             CHROM  HR=107.78  MAE= 34.21
+  kavan_S1.mp4                 right_cheek_skin-ycrcb             POS    HR= 85.40  MAE= 11.00
+W0000 00:00:1796237447.860544   28000 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796237447.875492   33876 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796237447.903911   12568 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  kavan_S1.mp4                 cheeks_skin-ycrcb                  GREEN  HR= 74.62  MAE=  0.22
+  kavan_S1.mp4                 cheeks_skin-ycrcb                  CHROM  HR= 82.08  MAE=  7.68
+  kavan_S1.mp4                 cheeks_skin-ycrcb                  POS    HR= 82.91  MAE=  8.51
+W0000 00:00:1796237476.933681   22092 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796237476.941579   31376 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796237476.958778   30376 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  kavan_S1.mp4                 nose_skin-ycrcb                    GREEN  HR= 68.81  MAE=  8.07
+  kavan_S1.mp4                 nose_skin-ycrcb                    CHROM  HR= 75.45  MAE=  1.05
+  kavan_S1.mp4                 nose_skin-ycrcb                    POS    HR= 75.45  MAE=  1.05
+
+wrote 15 rows to results\roi_s1_5s\kavan_S1.csv
